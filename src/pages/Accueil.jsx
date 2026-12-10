@@ -1,137 +1,208 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
 
 import Seo from '../components/MetadonneesSeo';
-import Icon from '../components/Icone';
-import AnimatedMedia from '../components/MediaAnime';
-import Reveal from '../components/Apparition';
-import GrilleProjets from '../components/GrilleProjets';
-import { capabilityGroups } from '../data/contenu-site';
+import VisuelProjet from '../components/VisuelProjet';
+import { useProjects } from '../data/projectStore';
+import { profile, skillGroups, status } from '../data/contenu-site';
 
-function HomeHero() {
-  const reduceMotion = useReducedMotion();
-
+function ProjetVedette({ project, inverse = false }) {
   return (
-    <section className="home-hero home-shell">
-      <motion.div
-        className="hero-copy"
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <p className="eyebrow"><span />Beyond31</p>
-        <h1 className="hero-signature">
-          <span className="hero-word">Vision</span>
-          <span className="hero-separator" aria-hidden="true">·</span>
-          <span className="hero-word">Travail</span>
-          <span className="hero-separator" aria-hidden="true">·</span>
-          <span className="hero-word">Passion</span>
-        </h1>
-        <p className="hero-lead">
-          Beyond31 est mon laboratoire d’idées. J’y développe des projets, je teste des pistes et j’apprends en construisant.
+    <article className={`projet-vedette${inverse ? ' projet-vedette--inverse' : ''}`}>
+      <Link className="projet-vedette-image" to={`/projets/${project.slug}`} aria-label={`Voir le projet ${project.name}`}>
+        <VisuelProjet project={project} />
+      </Link>
+
+      <div className="projet-vedette-texte">
+        <p className="projet-meta">
+          {project.kind} / {project.year} / {project.status}
         </p>
-        <div className="hero-actions">
-          <Link className="primary-action" to="/projets">Mes projets <Icon name="arrow" /></Link>
-          <Link className="glass-action" to="/contact">J’ai un projet</Link>
-        </div>
-      </motion.div>
+        <h3>
+          <Link to={`/projets/${project.slug}`}>{project.name}</Link>
+        </h3>
+        <p className="projet-accroche">{project.headline}</p>
+        {project.stack.length > 0 && (
+          <p className="projet-outils">{project.stack.join(', ')}</p>
+        )}
+        <Link className="lien-texte" to={`/projets/${project.slug}`}>Lire le projet</Link>
+      </div>
+    </article>
+  );
+}
 
-      <motion.div
-        className="hero-image glass-media interactive-glass"
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.99 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.65, delay: 0.04 }}
-      >
-        <AnimatedMedia src="/images/beyond31-hero.png" alt="Univers Beyond31" priority variant="hero" />
-        <div className="media-overlay" />
-        <div className="media-chip"><span className="status-dot" /><span>Poitiers · France</span></div>
-      </motion.div>
+function SectionProjets({ projects }) {
+  const vedettes = projects.filter((project) => project.category === 'personnel').slice(0, 2);
+
+  return (
+    <section className="section section-projets">
+      <div className="conteneur">
+        <div className="entete-section">
+          <h2>Projets</h2>
+          <p>
+            Des projets nés d’un besoin concret, en dehors des cours. Aracore vient d’une laverie étudiante,
+            CRAPH.fr d’une demande institutionnelle.
+          </p>
+        </div>
+
+        {vedettes.length > 0 ? (
+          <div className="projets-vedettes">
+            {vedettes.map((project, index) => (
+              <ProjetVedette key={project.slug} project={project} inverse={index % 2 === 1} />
+            ))}
+          </div>
+        ) : (
+          <p className="texte-doux">Les projets sont en préparation.</p>
+        )}
+
+        <Link className="lien-discret" to="/projets">Tous les projets</Link>
+      </div>
     </section>
   );
 }
 
-function ProjectsSection() {
+function SectionEnCours() {
   return (
-    <section className="projects-home home-shell">
-      <Reveal className="compact-section-head">
+    <section className="section section-en-cours">
+      <div className="conteneur en-cours-grille">
+        <h2>En cours</h2>
         <div>
-          <p className="eyebrow"><span />Projets</p>
-          <h2>Mes projets</h2>
+          <p>
+            Les projets académiques sont en préparation. Cette rubrique sera complétée quand ils seront assez avancés pour être présentés.
+          </p>
+          <Link className="lien-texte" to="/projets">Voir la page Projets</Link>
         </div>
-        <Link className="text-link" to="/projets">Tout voir <Icon name="arrow" size={14} /></Link>
-      </Reveal>
-      <GrilleProjets category="personnel" />
+      </div>
     </section>
   );
 }
 
-function SkillsSection() {
-  return (
-    <section className="skills-home home-shell">
-      <Reveal className="compact-section-head">
-        <div>
-          <p className="eyebrow"><span />Compétences clés</p>
-          <h2>Ce que j’utilise.</h2>
-        </div>
-        <Link className="text-link" to="/expertise">Voir le détail <Icon name="arrow" size={14} /></Link>
-      </Reveal>
+function SectionCompetences() {
+  const selection = skillGroups.filter((group) =>
+    ['web', 'applications', 'electronique', 'interface'].includes(group.id)
+  );
 
-      <div className="skill-board">
-        {capabilityGroups.map((group) => (
-          <Reveal className="skill-cluster glass-card" key={group.id}>
-            <span className="skill-cluster-label">{group.label}</span>
-            <div className="skill-cluster-items">
-              {group.items.map((item) => (
-                <div className="skill-mini" key={item.n}>
-                  <Icon name={item.icon} size={18} />
-                  <div>
-                    <strong>{item.title}</strong>
-                    <span>{item.tools.slice(0, 4).join(' · ')}</span>
-                  </div>
-                </div>
-              ))}
+  return (
+    <section className="section section-competences">
+      <div className="conteneur">
+        <div className="entete-section">
+          <h2>Compétences</h2>
+          <p>
+            Les outils que j’utilise le plus souvent dans mes projets et ceux que je travaille en BUT GEII.
+          </p>
+        </div>
+
+        <div className="competences-grille">
+          {selection.map((group) => (
+            <div className="competence-item" key={group.id}>
+              <h3>{group.title}</h3>
+              <p>{group.description}</p>
+              <p className="competence-outils">{group.tools.join(', ')}</p>
             </div>
-          </Reveal>
-        ))}
+          ))}
+        </div>
+
+        <Link className="lien-discret" to="/expertise">Voir toutes les compétences</Link>
       </div>
     </section>
   );
 }
 
-function ContactStrip() {
+function SectionParcours() {
   return (
-    <Reveal className="project-cta glass-wide interactive-glass home-shell">
-      <div>
-        <p className="eyebrow"><span />Contact</p>
-        <h2>Envie de parler d’un projet ?</h2>
-        <p>Une idée, un besoin ou simplement une discussion autour du web et du produit.</p>
+    <section className="section section-parcours">
+      <div className="conteneur parcours-grille">
+        <div className="parcours-texte">
+          <h2>En dehors du code</h2>
+          <p>
+            Je suis élève en BUT GEII à Poitiers. Je boxe à temps partiel et je suis étudiant entrepreneur (SNEE) avec Aracore.
+            Je participe aussi à la refonte du site du CRAPH, un centre de réadaptation et d’appareillage à Libreville.
+          </p>
+          <Link className="lien-texte" to="/a-propos">Lire mon parcours</Link>
+        </div>
+
+        <figure className="parcours-photo">
+          <img
+            src="/images/boxe-wide.jpg"
+            alt="Session de boxe à l’université de Poitiers"
+            loading="lazy"
+          />
+          <figcaption>Nuit de la boxe universitaire, Poitiers.</figcaption>
+        </figure>
       </div>
-      <Link className="primary-action" to="/contact">J’ai un projet <Icon name="arrow" /></Link>
-    </Reveal>
+    </section>
   );
 }
 
-export default function Home() {
+function SectionContact() {
+  return (
+    <section className="section section-contact-accueil">
+      <div className="conteneur contact-accueil">
+        <div>
+          <h2>Vous avez un projet ou une question ?</h2>
+          <p>Écrivez-moi directement. Je réponds dès que possible, souvent en fin de journée.</p>
+        </div>
+        <a className="lien-contact" href={`mailto:${profile.email}`}>{profile.email}</a>
+      </div>
+    </section>
+  );
+}
+
+export default function Accueil() {
+  const projects = useProjects();
+
   return (
     <>
       <Seo
-        description="Beyond31 présente Aracore, Aracnet et CRAPH.fr, ainsi que les compétences utilisées pour les faire évoluer."
+        description="Portfolio de Huriel Nguimbi, élève en BUT GEII à Poitiers. Aracore, CRAPH.fr et compétences en développement, électronique et design PCB."
         schemas={[
           {
             '@context': 'https://schema.org',
-            '@type': 'WebSite',
-            name: 'Beyond31',
+            '@type': 'Person',
+            name: profile.name,
             url: 'https://beyond31.online',
-            inLanguage: 'fr-FR',
-            creator: { '@type': 'Person', name: 'Huriel Nguimbi' },
+            image: `https://beyond31.online${profile.photo}`,
+            jobTitle: 'Élève en BUT Génie électrique et informatique industrielle',
+            sameAs: [
+              'https://www.linkedin.com/in/huriel-nguimbi-nguimbi-658a65312',
+              'https://github.com/nw4rceur',
+              'https://instagram.com/beyond_31_',
+            ],
           },
         ]}
       />
-      <HomeHero />
-      <ProjectsSection />
-      <SkillsSection />
-      <ContactStrip />
+
+      <section className="hero">
+        <div className="conteneur hero-grille">
+          <div className="hero-texte">
+            <p className="hero-nom">{profile.name}</p>
+            <h1>Je construis des outils pour des problèmes du quotidien.</h1>
+            <p className="hero-intro">
+              Élève en BUT GEII à Poitiers, je conçois des applications et des sites à côté de mes cours.
+              Aracore est né dans ma laverie étudiante. CRAPH.fr m’a fait travailler avec un centre de réadaptation à Libreville.
+            </p>
+            <div className="hero-actions">
+              <Link className="bouton" to="/projets">Voir les projets</Link>
+              <Link className="bouton bouton--secondaire" to="/contact">Me contacter</Link>
+            </div>
+            <ul className="hero-statuts">
+              {status.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+
+          <figure className="hero-portrait">
+            <div className="hero-portrait-cadre">
+              <img src={profile.photo} alt={profile.photoAlt} />
+            </div>
+            <figcaption>{profile.city}. Disponible pour échanger.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <SectionProjets projects={projects} />
+      <SectionEnCours />
+      <SectionCompetences />
+      <SectionParcours />
+      <SectionContact />
     </>
   );
 }

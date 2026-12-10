@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "aracore",
+    "category": "personnel",
+    "name": "Aracore",
+    "year": "2026",
+    "status": "En développement",
+    "kind": "Application mobile",
+    "headline": "Savoir si une machine est libre avant de descendre à la laverie.",
+    "preview": "Une application pour les résidences étudiantes qui montre l’état des machines à laver et des sèche-linge, sans installer de matériel supplémentaire.",
+    "intro": "Aracore est né dans ma résidence étudiante. Je descendais à la laverie pour découvrir que toutes les machines étaient occupées. L’application permet de voir la disponibilité des machines avant de se déplacer, puis de signaler un cycle en cours ou terminé.",
+    "url": "https://aracore.fr",
+    "image": "/images/aracore-cover.jpg",
+    "imageAlt": "Trois écrans de l’application Aracore",
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Supabase",
+      "PostgreSQL",
+      "Firebase"
+    ],
+    "roles": [
+      "Produit",
+      "UX / UI",
+      "Développement"
+    ],
+    "challenge": "Éviter les déplacements inutiles sans installer de capteurs dans les résidences.",
+    "brief": [
+      "Voir rapidement l’état des machines d’une résidence.",
+      "Signaler une machine libre, occupée ou hors service.",
+      "Limiter les réservations à une machine par personne.",
+      "Suivre la durée d’un cycle et prévenir avant la fin.",
+      "Garder l’application lisible sur mobile."
+    ],
+    "approach": "La première version repose sur les signalements des résidents. J’ai travaillé la clarté de l’état des machines et les règles qui évitent les réservations incohérentes.",
+    "build": "L’application est développée avec Flutter. Supabase et PostgreSQL stockent les données et les règles d’accès. Firebase sert aux notifications, et une version web permet de consulter les machines depuis un navigateur.",
+    "learnings": "Aracore m’a obligé à penser au-delà de l’écran : définir des règles, gérer des états qui changent et prévoir les erreurs avant qu’elles arrivent.",
+    "links": [
+      {
+        "label": "Voir Aracore",
+        "href": "https://aracore.fr"
+      }
+    ]
+  },
+  {
+    "slug": "craph",
+    "category": "personnel",
+    "name": "CRAPH.fr",
+    "year": "2026",
+    "status": "En ligne",
+    "kind": "Site institutionnel",
+    "headline": "Rendre les services d’un centre de réadaptation plus faciles à trouver et à comprendre.",
+    "preview": "Refonte du site du Centre de réadaptation et d’appareillage prothétique et orthétique de Libreville, avec un travail sur les contenus, la navigation et le référencement.",
+    "intro": "Le CRAPH accompagne des personnes en situation de handicap à Libreville. Le site devait présenter ses services, ses équipes et les informations pratiques sans perdre les visiteurs dans un vocabulaire trop technique.",
+    "url": "https://craph.fr",
+    "image": "/images/craph-cover.jpg",
+    "imageAlt": "Aperçu mobile du site CRAPH",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SEO",
+      "Search Console"
+    ],
+    "roles": [
+      "Structure du site",
+      "Interface",
+      "Intégration",
+      "SEO"
+    ],
+    "challenge": "Présenter des activités médicales et techniques de façon claire pour des patients, des familles et des professionnels.",
+    "brief": [
+      "Présenter les services du centre sans jargon inutile.",
+      "Rendre les informations pratiques faciles à trouver.",
+      "Adapter la lecture au mobile.",
+      "Reprendre les textes et la structure des pages.",
+      "Poser des bases SEO propres dès la mise en ligne."
+    ],
+    "approach": "J’ai organisé les pages autour des services, du parcours patient et des moyens de contact. Le design reste sobre pour laisser la place aux informations et aux photos du centre.",
+    "build": "Le travail comprend la structure du site, l’intégration responsive, la reprise des contenus et la configuration des bases SEO. Search Console sert à suivre l’indexation après la mise en ligne.",
+    "learnings": "CRAPH.fr m’a appris à travailler avec une demande extérieure, à intégrer des retours concrets et à reprendre un site après sa publication.",
+    "links": [
+      {
+        "label": "Voir CRAPH.fr",
+        "href": "https://craph.fr"
+      }
+    ]
+  }
+]

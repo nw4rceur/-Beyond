@@ -1,11 +1,2 @@
-@import './global.css';
-@import './mise-en-page.css';
-@import './composants.css';
-@import './accueil.css';
-@import './projets.css';
-@import './competences.css';
-@import './a-propos.css';
-@import './contact.css';
-@import './mentions-legales.css';
-@import './divers.css';
-@import './adaptatif.css';
+@import './site.css';
+@import './atelier.css';

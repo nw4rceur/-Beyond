@@ -2,19 +2,22 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const SITE_URL = 'https://beyond31.online';
+const DEFAULT_DESCRIPTION =
+  'Portfolio de Huriel Nguimbi, élève en BUT GEII à Poitiers. Découvrez Aracore, CRAPH.fr et les compétences travaillées autour du web, des applications et de l’électronique.';
+const DEFAULT_IMAGE = '/images/huriel-headshot.jpg';
 
 export default function Seo({
   title,
   description,
   path = '/',
   type = 'website',
-  image = '/images/beyond31_logo.png',
+  image = DEFAULT_IMAGE,
   schemas = [],
   noIndex = false,
 }) {
   const canonical = `${SITE_URL}${path}`;
-  const fullTitle = title ? `${title} — Beyond31` : 'Beyond31';
-  const desc = description || 'Beyond31 rassemble des projets numériques en développement : Aracore, Aracnet et CRAPH.fr.';
+  const fullTitle = title ? `${title} — Beyond31` : 'Huriel Nguimbi — Beyond31';
+  const desc = description || DEFAULT_DESCRIPTION;
   const socialImage = image.startsWith('http') ? image : `${SITE_URL}${image}`;
   const schemaList = Array.isArray(schemas) ? schemas : [schemas].filter(Boolean);
 
@@ -23,6 +26,7 @@ export default function Seo({
       <html lang="fr" />
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
+      <meta name="author" content="Huriel Nguimbi" />
       <meta name="robots" content={noIndex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
       <link rel="canonical" href={canonical} />
 
@@ -33,7 +37,7 @@ export default function Seo({
       <meta property="og:site_name" content="Beyond31" />
       <meta property="og:locale" content="fr_FR" />
       <meta property="og:image" content={socialImage} />
-      <meta property="og:image:alt" content={title ? `${title} — Beyond31` : 'Beyond31'} />
+      <meta property="og:image:alt" content={title ? `${title} — Beyond31` : 'Huriel Nguimbi — Beyond31'} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />

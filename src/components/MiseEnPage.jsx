@@ -1,110 +1,126 @@
-import React, { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 
-import Icon from './Icone';
+import { navigation, profile, socialLinks } from '../data/contenu-site';
 
-const navigation = [
-  ['/', 'home', 'Accueil'],
-  ['/projets', 'work', 'Projets'],
-  ['/expertise', 'expertise', 'Compétences'],
-];
-
-export function Logo() {
+function Marque() {
   return (
-    <Link className="brand" to="/" aria-label="Beyond31 — accueil">
-      <img src="/images/beyond31_logo.png" alt="" />
-      <span>Beyond31</span>
+    <Link className="marque" to="/" aria-label="Beyond31, retour à l’accueil">
+      <span className="marque-nom">Beyond31</span>
+      <span className="marque-detail">Huriel Nguimbi</span>
     </Link>
   );
 }
 
-function DesktopNav() {
+function NavigationPrincipale() {
   return (
-    <nav className="nav-glass" aria-label="Navigation principale">
-      {navigation.map(([to, icon, label]) => (
-        <NavLink key={to} to={to} end={to === '/'}>
-          <Icon name={icon} />
-          <span>{label}</span>
+    <nav className="navigation-principale" aria-label="Navigation principale">
+      {navigation.map((item) => (
+        <NavLink
+          key={item.to}
+          to={item.to}
+          className={({ isActive }) => (isActive ? 'navigation-lien navigation-lien--actif' : 'navigation-lien')}
+        >
+          {item.label}
         </NavLink>
       ))}
     </nav>
   );
 }
 
-function MobileMenu({ open, close }) {
+function NavigationMobile({ open, onClose }) {
   if (!open) return null;
 
-  const links = [...navigation, ['/contact', 'contact', 'J’ai un projet']];
-
   return (
-    <motion.div
-      className="menu-panel"
-      initial={{ opacity: 0, y: -8, scale: 0.99 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -6, scale: 0.99 }}
-      transition={{ duration: 0.2 }}
-    >
-      {links.map(([to, icon, label]) => (
-        <NavLink onClick={close} key={to} to={to}>
-          <Icon name={icon} />
-          <span>{label}</span>
-          <Icon name="arrow" size={15} />
+    <nav className="navigation-mobile" aria-label="Navigation mobile">
+      {navigation.map((item) => (
+        <NavLink
+          key={item.to}
+          to={item.to}
+          onClick={onClose}
+          className={({ isActive }) => (isActive ? 'navigation-mobile-lien navigation-mobile-lien--actif' : 'navigation-mobile-lien')}
+        >
+          {item.label}
         </NavLink>
       ))}
-    </motion.div>
+    </nav>
   );
 }
 
 function SiteFooter() {
   return (
-    <footer className="footer page-shell">
-      <div className="footer-main">
-        <Logo />
-        <span>© 2026 Huriel Nguimbi · Poitiers</span>
-      </div>
-      <div className="footer-links">
-        <Link to="/projets">Projets</Link>
-        <Link to="/expertise">Compétences</Link>
-        <Link to="/a-propos">Qui suis-je</Link>
-        <Link to="/contact">Contact</Link>
-      </div>
-      <div className="footer-meta">
-        <a href="mailto:contact@beyond31.online">contact@beyond31.online</a>
-        <a href="https://instagram.com/beyond_31_" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <div>
-          <Link to="/mentions-legales">Mentions légales</Link>
-          <Link to="/confidentialite">Confidentialité</Link>
+    <footer className="pied-de-page">
+      <div className="conteneur">
+        <div className="pied-haut">
+          <div className="pied-contact">
+            <p className="pied-accroche">Un projet, une question ou une idée à discuter ?</p>
+            <a className="pied-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+          </div>
+
+          <div className="pied-colonnes">
+            <div>
+              <p className="pied-titre">Pages</p>
+              <Link to="/projets">Projets</Link>
+              <Link to="/expertise">Compétences</Link>
+              <Link to="/a-propos">À propos</Link>
+              <Link to="/contact">Contact</Link>
+            </div>
+            <div>
+              <p className="pied-titre">Réseaux</p>
+              {socialLinks.map((link) => (
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="pied-bas">
+          <span>© {new Date().getFullYear()} Huriel Nguimbi</span>
+          <span>{profile.city}</span>
+          <div className="pied-legal">
+            <Link to="/mentions-legales">Mentions légales</Link>
+            <Link to="/confidentialite">Confidentialité</Link>
+          </div>
         </div>
       </div>
     </footer>
   );
 }
 
-export default function Layout({ children }) {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const { scrollY } = useScroll();
-  const reduceMotion = useReducedMotion();
+export default function MiseEnPage({ children }) {
+  const [menuOuvert, setMenuOuvert] = useState(false);
+  const location = useLocation();
 
-  useMotionValueEvent(scrollY, 'change', (value) => setScrolled(value > 26));
+  useEffect(() => {
+    setMenuOuvert(false);
+  }, [location.pathname]);
 
   return (
-    <div className="shell">
-      <motion.header className={`topbar${scrolled ? ' topbar--scrolled' : ''}`} animate={reduceMotion ? undefined : { y: 0 }}>
-        <Logo />
-        <DesktopNav />
-        <Link className="project-pill" to="/contact"><span>J’ai un projet</span><Icon name="arrow" size={15} /></Link>
-        <button className="menu-toggle" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label="Ouvrir la navigation">
-          {open ? 'Fermer' : 'Menu'}
-        </button>
-      </motion.header>
+    <div className="site">
+      <a className="lien-evitement" href="#contenu">Aller au contenu</a>
 
-      <AnimatePresence>
-        <MobileMenu open={open} close={() => setOpen(false)} />
-      </AnimatePresence>
+      <header className="entete">
+        <div className="entete-interieur">
+          <Marque />
+          <NavigationPrincipale />
+          <button
+            type="button"
+            className="bouton-menu"
+            aria-expanded={menuOuvert}
+            aria-controls="navigation-mobile"
+            onClick={() => setMenuOuvert((value) => !value)}
+          >
+            {menuOuvert ? 'Fermer' : 'Menu'}
+          </button>
+        </div>
+        <div id="navigation-mobile">
+          <NavigationMobile open={menuOuvert} onClose={() => setMenuOuvert(false)} />
+        </div>
+      </header>
 
-      <main>{children}</main>
+      <main id="contenu">{children}</main>
       <SiteFooter />
     </div>
   );

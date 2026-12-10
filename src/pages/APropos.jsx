@@ -1,81 +1,102 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 import Seo from '../components/MetadonneesSeo';
-import Icon from '../components/Icone';
-import Reveal from '../components/Apparition';
-import { personalLinks } from '../data/contenu-site';
+import { aboutRows, profile, socialLinks } from '../data/contenu-site';
 
-const bio = `Je m'appelle Huriel Nguimbi, j'ai 20 ans et j'étudie à Poitiers.
-
-Mon parcours universitaire a commencé en licence Sciences pour l'ingénieur, où j'ai découvert les mathématiques, la physique, la mécanique et les systèmes techniques. Je me suis ensuite réorienté vers l'informatique, avec davantage d'algorithmique, de programmation et de développement.
-
-Aujourd'hui, je poursuis mon parcours en BUT Génie électrique et informatique industrielle. J'y retrouve notamment l'automatisme, l'électricité, l'informatique industrielle et le langage C.
-
-En parallèle de mes études, je construis mes propres projets et j'expérimente beaucoup par la pratique. Aracore, Aracnet et CRAPH.fr sont trois projets très différents qui me permettent chacun d'apprendre quelque chose de nouveau.`;
-
-function AboutIntro() {
-  return (
-    <section className="about-intro page-shell">
-      <Reveal className="about-copy">
-        <p className="eyebrow"><span />Qui suis-je</p>
-        <h1>Huriel Nguimbi</h1>
-        <p className="about-personal-description">{bio}</p>
-        <div className="about-links">
-          {personalLinks.map((link) => (
-            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-              <Icon name={link.icon} size={16} />
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </Reveal>
-
-      <Reveal className="about-portrait" delay={0.05}>
-        <img src="/images/about/huriel-portrait.jpeg" alt="Portrait de Huriel Nguimbi" />
-      </Reveal>
-    </section>
-  );
-}
-
-function BoxingActivity() {
-  return (
-    <section className="activity-section page-shell">
-      <Reveal className="activity-photo">
-        <img src="/images/about/boxe-activity.jpg" alt="Nuit de la boxe universitaire à Poitiers" loading="lazy" />
-      </Reveal>
-
-      <Reveal className="activity-copy" delay={0.05}>
-        <p className="eyebrow"><span />Activité</p>
-        <h2>Nuit de la boxe · 2025–2026</h2>
-        <p>
-          La Nuit de la boxe est un événement universitaire organisé à Poitiers autour de rencontres entre étudiants. J'y ai participé pendant la saison 2025–2026 et j'ai terminé à la deuxième place.
-        </p>
-        <p>
-          La boxe occupe une place à part dans mon quotidien. C'est un cadre très différent des projets numériques : tout est plus direct, il faut répéter, s'adapter et rester lucide quand le rythme monte.
-        </p>
-      </Reveal>
-    </section>
-  );
-}
-
-export default function About() {
+export default function APropos() {
   return (
     <>
       <Seo
-        title="Qui suis-je — Huriel Nguimbi"
+        title="À propos"
         path="/a-propos"
-        description="Parcours de Huriel Nguimbi, créateur de Beyond31."
-        image="/images/about/huriel-portrait.jpeg"
-        schemas={[{
-          '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: 'Huriel Nguimbi',
-          url: 'https://beyond31.online/a-propos',
-          image: 'https://beyond31.online/images/about/huriel-portrait.jpeg',
-        }]}
+        description="Parcours de Huriel Nguimbi : élève en BUT GEII à Poitiers, boxeur à temps partiel et étudiant entrepreneur (SNEE) avec Aracore."
+        image={profile.photo}
+        schemas={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: profile.name,
+            url: 'https://beyond31.online/a-propos',
+            image: `https://beyond31.online${profile.photo}`,
+            jobTitle: 'Élève en BUT Génie électrique et informatique industrielle',
+            sameAs: socialLinks.map((link) => link.href),
+          },
+        ]}
       />
-      <AboutIntro />
-      <BoxingActivity />
+
+      <section className="apropos-entete">
+        <div className="conteneur apropos-grille">
+          <figure className="apropos-portrait">
+            <img src={profile.photo} alt={profile.photoAlt} />
+          </figure>
+
+          <div className="apropos-texte">
+            <h1>Huriel Nguimbi</h1>
+            <p className="apropos-intro">
+              Élève en BUT Génie électrique et informatique industrielle à Poitiers.
+              Je construis des projets numériques à côté de mes études, je boxe à temps partiel et je développe Aracore
+              avec le statut national étudiant-entrepreneur.
+            </p>
+            <p>
+              J’aime les projets qui partent d’un besoin concret : une laverie étudiante, un centre de réadaptation qui doit
+              mieux présenter ses services, une carte électronique à concevoir. C’est dans ces situations que j’apprends le plus.
+            </p>
+
+            <div className="apropos-liens">
+              {socialLinks.map((link) => (
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              ))}
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-parcours-page">
+        <div className="conteneur">
+          <h2>Mon parcours</h2>
+          <div className="parcours-liste">
+            {aboutRows.map((row) => (
+              <div className="parcours-ligne" key={row.label}>
+                <span>{row.label}</span>
+                <div>
+                  <p>{row.text}</p>
+                  {row.label === 'Engagement' && (
+                    <Link className="lien-texte" to="/projets/craph">Voir le projet CRAPH.fr</Link>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-boxe">
+        <div className="conteneur boxe-grille">
+          <figure className="boxe-photo">
+            <img
+              src="/images/boxe-vertical.jpg"
+              alt="Combat de boxe lors de la Nuit de la boxe universitaire à Poitiers"
+              loading="lazy"
+            />
+          </figure>
+
+          <div className="boxe-texte">
+            <h2>La boxe</h2>
+            <p>
+              La boxe occupe une place à part dans mon quotidien. C’est un cadre très différent des projets numériques :
+              il faut répéter, s’adapter et rester lucide quand le rythme monte.
+            </p>
+            <p>
+              J’ai participé à la Nuit de la boxe universitaire 2025-2026 à Poitiers et terminé à la deuxième place.
+            </p>
+            <Link className="lien-texte" to="/contact">Me contacter</Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

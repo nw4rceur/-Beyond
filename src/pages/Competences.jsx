@@ -1,71 +1,59 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 import Seo from '../components/MetadonneesSeo';
-import Icon from '../components/Icone';
-import Reveal from '../components/Apparition';
-import { capabilityGroups, seoDetails } from '../data/contenu-site';
+import { learningNow, skillGroups } from '../data/contenu-site';
 
-function CapabilityGroup({ group }) {
-  return (
-    <div className="expertise-group">
-      <Reveal as="header" className="expertise-group-head">
-        <span>{group.label}</span>
-        <p>{group.note}</p>
-      </Reveal>
-
-      {group.items.map((capability, index) => (
-        <Reveal as="article" className="expertise-row" key={capability.n} delay={index * 0.03}>
-          <div className="expertise-icon"><Icon name={capability.icon} /></div>
-          <div className="expertise-copy">
-            <span>{capability.n}</span>
-            <h2>{capability.title}</h2>
-            <p>{capability.desc}</p>
-          </div>
-          <div className="tool-cloud">
-            {capability.tools.map((tool) => <span key={tool}>{tool}</span>)}
-          </div>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
-function SeoCard({ detail, delay }) {
-  return (
-    <Reveal as="article" className="seo-card interactive-glass" delay={delay}>
-      <Icon name={detail.icon} />
-      <h3>{detail.title}</h3>
-      <p>{detail.text}</p>
-    </Reveal>
-  );
-}
-
-export default function Expertise() {
+export default function Competences() {
   return (
     <>
       <Seo
         title="Compétences"
         path="/expertise"
-        description="Développement web, Flutter, Supabase, UI/UX, SEO technique et bases en firmware C utilisés dans les projets Beyond31."
+        description="Développement web, Flutter, Supabase, UI/UX, langage C, C# débutant, design PCB et Altium Designer : les compétences travaillées par Huriel Nguimbi."
       />
 
-      <Reveal className="page-hero page-hero--compact page-shell">
-        <p className="eyebrow"><span />Compétences clés</p>
-        <h1>Ce que j’utilise aujourd’hui.</h1>
-        <p>Les outils qui reviennent vraiment dans mes projets, plus quelques sujets que je commence à approfondir comme le firmware en C.</p>
-      </Reveal>
-
-      <section className="expertise-list">
-        {capabilityGroups.map((group) => <CapabilityGroup key={group.id} group={group} />)}
+      <section className="entete-page">
+        <div className="conteneur">
+          <h1>Compétences</h1>
+          <p>
+            Les outils que j’utilise dans mes projets et ceux que je travaille en BUT GEII.
+            Je les présente par ce que je sais en faire, pas comme une collection de logos.
+          </p>
+        </div>
       </section>
 
-      <section className="seo-panel">
-        <Reveal className="section-head">
-          <div><p className="eyebrow"><span />SEO & qualité</p><h2>Bien plus que l’apparence.</h2></div>
-          <p>Une page ne se résume pas à son apparence. Je travaille aussi sur ce qui se passe derrière : référencement, performance, sécurité et structure du site.</p>
-        </Reveal>
-        <div className="seo-grid">
-          {seoDetails.map((detail, index) => <SeoCard key={detail.title} detail={detail} delay={(index % 4) * 0.04} />)}
+      <section className="section-competences-page">
+        <div className="conteneur competences-page-grille">
+          {skillGroups.map((group) => (
+            <article className="competence-page-item" key={group.id} id={group.id}>
+              <h2>{group.title}</h2>
+              <p>{group.description}</p>
+              <p className="competence-outils">{group.tools.join(', ')}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section-apprentissage">
+        <div className="conteneur apprentissage-grille">
+          <div>
+            <h2>Ce que j’apprends en ce moment</h2>
+            <p>
+              Le langage C, le C# et la conception de cartes avec Altium Designer, dans le cadre du BUT GEII.
+              J’avance à mon rythme et je documente les projets quand ils sont assez solides pour être montrés.
+            </p>
+          </div>
+          <ul className="liste-apprentissage">
+            {learningNow.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section-fin-page">
+        <div className="conteneur fin-page">
+          <p>Vous voulez voir ces compétences appliquées à un projet ?</p>
+          <Link className="bouton" to="/projets">Voir les projets</Link>
         </div>
       </section>
     </>

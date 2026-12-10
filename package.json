@@ -1,8 +1,8 @@
 {
   "name": "beyond31",
-  "version": "7.7.1",
+  "version": "8.0.0",
   "private": true,
-  "description": "Site personnel Beyond31 : projets, parcours et compétences.",
+  "description": "Portfolio de Huriel Nguimbi : projets, compétences et parcours.",
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
@@ -11,7 +11,6 @@
     "check": "npm test && npm run build"
   },
   "dependencies": {
-    "framer-motion": "^12.23.24",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-helmet-async": "^2.0.5",
