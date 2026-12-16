@@ -3,7 +3,25 @@ import bundledProjects from './projects.json';
 
 const STORAGE_KEY = 'beyond31.projects.v1';
 
-const listFields = ['stack', 'roles', 'brief', 'links'];
+const TEXT_FIELDS = [
+  'name',
+  'status',
+  'kind',
+  'headline',
+  'preview',
+  'intro',
+  'imageAlt',
+  'challenge',
+  'approach',
+  'build',
+  'learnings',
+];
+const LIST_FIELDS = ['stack', 'roles', 'brief', 'links'];
+const LANGUES_PROJET = ['en', 'hi'];
+const FORMES = ['auto', 'douce', 'droite', 'arche', 'encadree'];
+const CADRAGES = ['auto', 'paysage', 'photo', 'carre', 'portrait', 'libre'];
+const AJUSTEMENTS = ['auto', 'cover', 'contain'];
+const TEINTES = ['auto', 'aucune', 'indigo', 'nuit', 'sable', 'monochrome'];
 
 function asList(value) {
   if (Array.isArray(value)) return value;
@@ -13,10 +31,34 @@ function asList(value) {
   return [];
 }
 
+function choisir(valeur, liste) {
+  return liste.includes(valeur) ? valeur : 'auto';
+}
+
+function normaliserTraduction(valeur = {}) {
+  const source = valeur && typeof valeur === 'object' ? valeur : {};
+  const traduction = {};
+
+  TEXT_FIELDS.forEach((champ) => {
+    traduction[champ] = String(source[champ] || '').trim();
+  });
+
+  traduction.brief = asList(source.brief);
+  return traduction;
+}
+
+function normaliserTraductions(valeur) {
+  const source = valeur && typeof valeur === 'object' ? valeur : {};
+  return LANGUES_PROJET.reduce((traductions, langue) => {
+    traductions[langue] = normaliserTraduction(source[langue]);
+    return traductions;
+  }, {});
+}
+
 export function normalizeProject(project = {}) {
   const normalized = {
     slug: String(project.slug || '').trim(),
-    category: project.category === 'en-cours' ? 'en-cours' : 'personnel',
+    category: project.category === 'cours' || project.category === 'en-cours' ? 'cours' : 'personnel',
     name: String(project.name || '').trim(),
     year: String(project.year || '').trim(),
     status: String(project.status || '').trim(),
@@ -46,9 +88,14 @@ export function normalizeProject(project = {}) {
         return null;
       })
       .filter(Boolean),
+    traductions: normaliserTraductions(project.traductions),
+    forme: choisir(project.forme, FORMES),
+    cadrage: choisir(project.cadrage, CADRAGES),
+    ajustement: choisir(project.ajustement, AJUSTEMENTS),
+    teinte: choisir(project.teinte, TEINTES),
   };
 
-  listFields.forEach((field) => {
+  LIST_FIELDS.forEach((field) => {
     if (!Array.isArray(normalized[field])) normalized[field] = [];
   });
 
@@ -58,6 +105,26 @@ export function normalizeProject(project = {}) {
 export function normalizeProjects(value) {
   if (!Array.isArray(value)) return null;
   return value.map(normalizeProject).filter((project) => project.name || project.slug);
+}
+
+export function localiserProjet(project, langue = 'fr') {
+  if (!project) return project;
+  if (langue === 'fr' || !LANGUES_PROJET.includes(langue)) return project;
+
+  const traduction = project.traductions?.[langue];
+  if (!traduction) return project;
+
+  const localise = { ...project };
+
+  TEXT_FIELDS.forEach((champ) => {
+    if (traduction[champ]) localise[champ] = traduction[champ];
+  });
+
+  if (Array.isArray(traduction.brief) && traduction.brief.length > 0) {
+    localise.brief = traduction.brief;
+  }
+
+  return localise;
 }
 
 function readLocalProjects() {
@@ -140,7 +207,15 @@ export function createProject() {
     roles: [],
     brief: [],
     links: [],
+    forme: 'auto',
+    cadrage: 'auto',
+    ajustement: 'auto',
+    teinte: 'auto',
   });
+}
+
+export function creerTraductionVide() {
+  return normaliserTraduction();
 }
 
 export function useProjects() {

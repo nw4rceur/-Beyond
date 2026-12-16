@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 
+import Revele from '../components/Revele';
 import Seo from '../components/MetadonneesSeo';
 import VisuelProjet from '../components/VisuelProjet';
 import PageIntrouvable from './PageIntrouvable';
-import { useProjects } from '../data/projectStore';
+import { localiserProjet, useProjects } from '../data/projectStore';
+import { useLangue } from '../providers/LangueProvider';
 
 const SITE_URL = 'https://beyond31.online';
 
@@ -18,10 +20,12 @@ function schemasPour(project) {
       name: project.name,
       description: project.headline || project.preview,
       url: `${SITE_URL}${path}`,
-      image: project.image ? `${SITE_URL}${project.image}` : `${SITE_URL}/images/huriel-headshot.jpg`,
+      image: project.image && !project.image.startsWith('data:')
+        ? `${SITE_URL}${project.image}`
+        : `${SITE_URL}/images/huriel-headshot.jpg`,
       creator: {
         '@type': 'Person',
-        name: 'Huriel Nguimbi',
+        name: 'Huriel Nguimbi Nguimbi',
         url: `${SITE_URL}/a-propos`,
       },
     },
@@ -50,115 +54,124 @@ function SectionProjet({ title, children }) {
 export default function DetailProjet() {
   const { slug } = useParams();
   const projects = useProjects();
+  const { langue, t } = useLangue();
   const index = projects.findIndex((item) => item.slug === slug);
   const project = projects[index];
 
   if (!project) return <PageIntrouvable />;
 
-  const suivant = projects.length > 1 ? projects[(index + 1) % projects.length] : null;
-  const liens = project.links.length > 0
-    ? project.links
-    : project.url
-      ? [{ label: `Voir ${project.name}`, href: project.url }]
+  const localise = localiserProjet(project, langue);
+  const suivant = projects.length > 1 ? localiserProjet(projects[(index + 1) % projects.length], langue) : null;
+  const liens = localise.links.length > 0
+    ? localise.links
+    : localise.url
+      ? [{ label: localise.url.replace(/^https?:\/\//, ''), href: localise.url }]
       : [];
+  const brouillon = localise.category === 'cours' && !localise.image;
 
   return (
     <>
       <Seo
-        title={project.name}
-        path={`/projets/${project.slug}`}
-        description={project.headline || project.preview}
+        title={localise.name}
+        path={`/projets/${localise.slug}`}
+        description={localise.headline || localise.preview}
         type="article"
-        image={project.image || '/images/huriel-headshot.jpg'}
-        schemas={schemasPour(project)}
+        image={localise.image || '/images/huriel-headshot.jpg'}
+        schemas={schemasPour(localise)}
       />
 
       <article className="projet">
-        <header className="projet-entete">
+        <Revele as="header" zone="entetes" className="projet-entete">
           <div className="conteneur">
-            <Link className="lien-retour" to="/projets">Tous les projets</Link>
+            <Link className="lien-retour" to="/projets">{t.projet.retour}</Link>
             <p className="projet-meta">
-              {project.kind} / {project.year} / {project.status}
+              {t.categories[localise.category]} · {localise.kind} · {localise.year} · {localise.status}
             </p>
-            <h1>{project.name}</h1>
-            <p className="projet-accroche">{project.headline}</p>
-
-            <div className="projet-infos">
-              {project.roles.length > 0 && (
-                <div>
-                  <span>Rôle</span>
-                  <p>{project.roles.join(', ')}</p>
-                </div>
-              )}
-              {project.stack.length > 0 && (
-                <div>
-                  <span>Outils</span>
-                  <p>{project.stack.join(', ')}</p>
-                </div>
-              )}
-              {project.url && (
-                <div>
-                  <span>Site</span>
-                  <p>
-                    <a href={project.url} target="_blank" rel="noopener noreferrer">
-                      {project.url.replace(/^https?:\/\//, '')}
-                    </a>
-                  </p>
-                </div>
-              )}
-            </div>
+            <h1>{localise.name}</h1>
+            <p className="projet-accroche">{localise.headline}</p>
           </div>
-        </header>
+        </Revele>
 
-        <div className="conteneur">
-          <VisuelProjet project={project} className="projet-image-principale" priority />
-        </div>
+        <Revele zone="fiches" className="conteneur projet-image-conteneur">
+          <VisuelProjet project={localise} className="projet-image-principale" priority />
+        </Revele>
 
-        <div className="conteneur projet-corps">
-          {project.intro && (
-            <SectionProjet title="Le contexte">
-              <p>{project.intro}</p>
-              {project.challenge && <p className="projet-probleme">{project.challenge}</p>}
-            </SectionProjet>
-          )}
+        <Revele as="div" zone="fiches" className="conteneur projet-corps">
+          <div className="projet-recit">
+            {localise.intro && (
+              <SectionProjet title={t.projet.contexte}>
+                <p>{localise.intro}</p>
+                {localise.challenge && <p className="projet-probleme">{localise.challenge}</p>}
+              </SectionProjet>
+            )}
 
-          {project.brief.length > 0 && (
-            <SectionProjet title="Ce que le projet devait faire">
-              <ListeSimple items={project.brief} />
-            </SectionProjet>
-          )}
+            {localise.brief.length > 0 && (
+              <SectionProjet title={t.projet.brief}>
+                <ListeSimple items={localise.brief} />
+              </SectionProjet>
+            )}
 
-          {(project.approach || project.build) && (
-            <SectionProjet title="La construction">
-              {project.approach && <p>{project.approach}</p>}
-              {project.build && <p>{project.build}</p>}
-            </SectionProjet>
-          )}
+            {(localise.approach || localise.build) && (
+              <SectionProjet title={t.projet.construction}>
+                {localise.approach && <p>{localise.approach}</p>}
+                {localise.build && <p>{localise.build}</p>}
+              </SectionProjet>
+            )}
 
-          {project.learnings && (
-            <SectionProjet title="Ce que j’en retiens">
-              <p>{project.learnings}</p>
-            </SectionProjet>
-          )}
+            {localise.learnings && (
+              <SectionProjet title={t.projet.retiens}>
+                <p>{localise.learnings}</p>
+              </SectionProjet>
+            )}
 
-          {liens.length > 0 && (
-            <SectionProjet title="Voir le projet">
-              <div className="projet-liens">
-                {liens.map((link) => (
-                  <a key={`${link.label}-${link.href}`} href={link.href} target="_blank" rel="noopener noreferrer">
-                    {link.label}
-                  </a>
-                ))}
-                <Link to="/contact">En parler</Link>
+            {brouillon && (
+              <p className="projet-note">{t.projet.brouillon}</p>
+            )}
+          </div>
+
+          <aside className="projet-aside">
+            {localise.roles.length > 0 && (
+              <div className="projet-info">
+                <h2>{t.projet.role}</h2>
+                <p>{localise.roles.join(', ')}</p>
               </div>
-            </SectionProjet>
-          )}
-        </div>
+            )}
+
+            {localise.stack.length > 0 && (
+              <div className="projet-info">
+                <h2>{t.projet.outils}</h2>
+                <p>{localise.stack.join(', ')}</p>
+              </div>
+            )}
+
+            {localise.year && (
+              <div className="projet-info">
+                <h2>{t.projet.annee}</h2>
+                <p>{localise.year}</p>
+              </div>
+            )}
+
+            {liens.length > 0 && (
+              <div className="projet-info">
+                <h2>{t.projet.site}</h2>
+                <div className="projet-liens">
+                  {liens.map((link) => (
+                    <a key={`${link.label}-${link.href}`} href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <Link className="lien-texte" to="/contact">{t.actions.enParler}</Link>
+          </aside>
+        </Revele>
 
         {suivant && (
-          <nav className="projet-suivant" aria-label="Projet suivant">
+          <nav className="projet-suivant" aria-label={t.actions.projetSuivant}>
             <div className="conteneur">
-              <span>Projet suivant</span>
+              <span>{t.actions.projetSuivant}</span>
               <Link to={`/projets/${suivant.slug}`}>{suivant.name}</Link>
             </div>
           </nav>

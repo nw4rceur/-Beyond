@@ -2,58 +2,61 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 import Seo from '../components/MetadonneesSeo';
-import { learningNow, skillGroups } from '../data/contenu-site';
+import Revele from '../components/Revele';
+import { useLangue } from '../providers/LangueProvider';
 
 export default function Competences() {
+  const { t } = useLangue();
+  const groupes = Object.entries(t.competencesPage.groupes);
+
   return (
     <>
       <Seo
-        title="Compétences"
+        title={t.competencesPage.seoTitre}
         path="/expertise"
-        description="Développement web, Flutter, Supabase, UI/UX, langage C, C# débutant, design PCB et Altium Designer : les compétences travaillées par Huriel Nguimbi."
+        description={t.competencesPage.seoDescription}
       />
 
-      <section className="entete-page">
+      <Revele as="section" zone="entetes" className="entete-page">
         <div className="conteneur">
-          <h1>Compétences</h1>
-          <p>
-            Les outils que j’utilise dans mes projets et ceux que je travaille en BUT GEII.
-            Je les présente par ce que je sais en faire, pas comme une collection de logos.
-          </p>
+          <h1>{t.competencesPage.titre}</h1>
+          <p>{t.competencesPage.intro}</p>
         </div>
-      </section>
+      </Revele>
 
       <section className="section-competences-page">
         <div className="conteneur competences-page-grille">
-          {skillGroups.map((group) => (
-            <article className="competence-page-item" key={group.id} id={group.id}>
-              <h2>{group.title}</h2>
-              <p>{group.description}</p>
-              <p className="competence-outils">{group.tools.join(', ')}</p>
-            </article>
+          {groupes.map(([id, groupe], index) => (
+            <Revele
+              as="article"
+              zone="listes"
+              className="competence-page-item"
+              key={id}
+              id={id}
+              style={{ '--index': Math.min(index, 6) }}
+            >
+              <h2>{groupe.titre}</h2>
+              <p>{groupe.description}</p>
+              <ul className="competence-liste-outils">
+                {groupe.outils.map((outil) => <li key={outil}>{outil}</li>)}
+              </ul>
+            </Revele>
           ))}
         </div>
-      </section>
 
-      <section className="section section-apprentissage">
-        <div className="conteneur apprentissage-grille">
-          <div>
-            <h2>Ce que j’apprends en ce moment</h2>
-            <p>
-              Le langage C, le C# et la conception de cartes avec Altium Designer, dans le cadre du BUT GEII.
-              J’avance à mon rythme et je documente les projets quand ils sont assez solides pour être montrés.
-            </p>
+        <div className="conteneur apprentissage">
+          <div className="entete-section entete-section--serre">
+            <h2>{t.competencesPage.apprentissageTitre}</h2>
+            <p>{t.competencesPage.apprentissageTexte}</p>
           </div>
-          <ul className="liste-apprentissage">
-            {learningNow.map((item) => <li key={item}>{item}</li>)}
+          <ul className="apprentissage-liste">
+            {t.competencesPage.apprentissage.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </div>
-      </section>
 
-      <section className="section section-fin-page">
-        <div className="conteneur fin-page">
-          <p>Vous voulez voir ces compétences appliquées à un projet ?</p>
-          <Link className="bouton" to="/projets">Voir les projets</Link>
+        <div className="conteneur competences-fin">
+          <p>{t.competencesPage.finTexte}</p>
+          <Link className="lien-texte" to="/projets">{t.competencesPage.finLien}</Link>
         </div>
       </section>
     </>

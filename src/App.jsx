@@ -11,13 +11,33 @@ import Contact from './pages/Contact';
 import PageIntrouvable from './pages/PageIntrouvable';
 import Atelier from './pages/Atelier';
 import { Legal, Privacy } from './pages/MentionsLegales';
+import { useLangue } from './providers/LangueProvider';
 
 function RemonterEnHaut() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname]);
+
+  return null;
+}
+
+function SynchroniserLangueUrl() {
+  const { pathname } = useLocation();
+  const { langue } = useLangue();
+
+  useEffect(() => {
+    if (pathname.startsWith('/atelier/')) return;
+
+    const url = new URL(window.location.href);
+    if (langue === 'fr') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', langue);
+
+    const nouvelle = `${url.pathname}${url.search}${url.hash}`;
+    const actuelle = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nouvelle !== actuelle) window.history.replaceState(window.history.state, '', nouvelle);
+  }, [pathname, langue]);
 
   return null;
 }
@@ -45,6 +65,7 @@ export default function App() {
   return (
     <>
       <RemonterEnHaut />
+      <SynchroniserLangueUrl />
       <Routes>
         <Route path="/atelier/31-nw4rceur/*" element={<Atelier />} />
         <Route path="*" element={<SitePublic />} />

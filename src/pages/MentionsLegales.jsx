@@ -1,87 +1,74 @@
 import React from 'react';
 
 import Seo from '../components/MetadonneesSeo';
+import Revele from '../components/Revele';
 import { profile } from '../data/contenu-site';
+import { useLangue } from '../providers/LangueProvider';
 
 export function Legal() {
+  const { t } = useLangue();
+
   return (
     <>
       <Seo
-        title="Mentions légales"
+        title={t.legalPage.seoTitre}
         path="/mentions-legales"
-        description="Mentions légales du site Beyond31, portfolio de Huriel Nguimbi."
+        description={t.legalPage.seoDescription}
       />
 
-      <section className="page-texte">
+      <Revele as="section" zone="entetes" className="page-texte">
         <div className="conteneur page-texte-contenu">
-          <h1>Mentions légales</h1>
+          <h1>{t.legalPage.titre}</h1>
 
-          <h2>Éditeur</h2>
+          <h2>{t.legalPage.editeurTitre}</h2>
+          <p>{t.legalPage.editeurTexte}</p>
           <p>
-            Beyond31 est édité par <strong>{profile.name}</strong>, à Poitiers, France.
-          </p>
-          <p>
-            Contact : <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            {t.legalPage.contact} : <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </p>
 
-          <h2>Responsable de publication</h2>
-          <p>{profile.name}.</p>
+          <h2>{t.legalPage.responsableTitre}</h2>
+          <p>{t.legalPage.responsableTexte}</p>
 
-          <h2>Hébergement</h2>
-          <p>
-            Le site est hébergé par Netlify, Inc., 512 2nd Street, Suite 300, San Francisco, CA 94107, États-Unis.
-          </p>
+          <h2>{t.legalPage.hebergementTitre}</h2>
+          <p>{t.legalPage.hebergementTexte}</p>
 
-          <h2>Propriété intellectuelle</h2>
-          <p>
-            Sauf mention contraire, les contenus et créations originales présentés sur Beyond31 sont protégés.
-            Les marques, logos et contenus de tiers restent la propriété de leurs titulaires.
-          </p>
+          <h2>{t.legalPage.proprieteTitre}</h2>
+          <p>{t.legalPage.proprieteTexte}</p>
         </div>
-      </section>
+      </Revele>
     </>
   );
 }
 
 export function Privacy() {
+  const { t } = useLangue();
+
   return (
     <>
       <Seo
-        title="Confidentialité"
+        title={t.privacyPage.seoTitre}
         path="/confidentialite"
-        description="Politique de confidentialité du site Beyond31."
+        description={t.privacyPage.seoDescription}
       />
 
-      <section className="page-texte">
+      <Revele as="section" zone="entetes" className="page-texte">
         <div className="conteneur page-texte-contenu">
-          <h1>Confidentialité</h1>
-          <p>
-            Beyond31 est un site de présentation. Il ne demande pas de compte et n’utilise pas de formulaire de contact.
-          </p>
+          <h1>{t.privacyPage.titre}</h1>
+          <p>{t.privacyPage.intro}</p>
 
-          <h2>Données personnelles</h2>
-          <p>
-            Les liens vers l’email, le téléphone ou les réseaux sociaux ouvrent les services concernés, qui appliquent
-            leurs propres conditions.
-          </p>
+          <h2>{t.privacyPage.donneesTitre}</h2>
+          <p>{t.privacyPage.donneesTexte}</p>
 
-          <h2>Mesure d’audience</h2>
-          <p>
-            Aucun outil d’analyse nécessitant un consentement n’est utilisé sur le site.
-          </p>
+          <h2>{t.privacyPage.audienceTitre}</h2>
+          <p>{t.privacyPage.audienceTexte}</p>
 
-          <h2>Stockage local</h2>
-          <p>
-            La page Atelier utilise le stockage local du navigateur pour conserver les modifications de projets et,
-            si vous le demandez, un jeton GitHub. Ces données restent sur votre appareil et ne sont pas envoyées au site.
-          </p>
+          <h2>{t.privacyPage.stockageTitre}</h2>
+          <p>{t.privacyPage.stockageTexte}</p>
 
-          <h2>Sécurité</h2>
-          <p>
-            Le site applique des en-têtes de sécurité côté hébergement et limite les ressources externes autorisées.
-          </p>
+          <h2>{t.privacyPage.securiteTitre}</h2>
+          <p>{t.privacyPage.securiteTexte}</p>
         </div>
-      </section>
+      </Revele>
     </>
   );
 }

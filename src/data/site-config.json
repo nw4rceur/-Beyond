@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "theme": {
+    "defaut": "sombre",
+    "accent": "jaune"
+  },
+  "layout": {
+    "accueil": "editorial",
+    "projets": "lignes",
+    "entete": "classique"
+  },
+  "images": {
+    "forme": "douce",
+    "cadrage": "paysage",
+    "ajustement": "cover",
+    "teinte": "aucune"
+  },
+  "animations": {
+    "actif": true,
+    "intensite": "douce",
+    "zones": {
+      "hero": "montee",
+      "projets": "montee",
+      "cours": "fondu",
+      "competences": "montee",
+      "parcours": "rideau",
+      "contact": "montee",
+      "entetes": "montee",
+      "listes": "montee",
+      "fiches": "fondu"
+    }
+  },
+  "densite": "aeree",
+  "sectionsAccueil": [
+    { "id": "hero", "visible": true },
+    { "id": "projets", "visible": true },
+    { "id": "cours", "visible": true },
+    { "id": "competences", "visible": true },
+    { "id": "parcours", "visible": true },
+    { "id": "contact", "visible": true }
+  ]
+}

@@ -10,25 +10,60 @@ import {
   setProjects,
   useProjects,
 } from '../data/projectStore';
+import {
+  ACCENTS,
+  AJUSTEMENTS_IMAGE,
+  ANIMATIONS,
+  CADRAGES_IMAGE,
+  DENSITES,
+  FORMES_IMAGE,
+  INTENSITES_ANIMATION,
+  LAYOUTS_ACCUEIL,
+  LAYOUTS_ENTETE,
+  LAYOUTS_PROJETS,
+  SECTIONS_ACCUEIL,
+  TEINTES_IMAGE,
+  THEMES,
+  ZONES_ANIMATION,
+  normaliserApparence,
+  setApparence,
+} from '../data/siteStore';
+import { useSite } from '../providers/SiteProvider';
 
 const CLE_GITHUB = 'beyond31.atelier.github.v1';
 const API_GITHUB = 'https://api.github.com';
 const REPO_DEFAUT = 'nw4rceur/-Beyond';
 const BRANCHE_DEFAUT = 'main';
 const CHEMIN_DEFAUT = 'src/data/projects.json';
-const MESSAGE_DEFAUT = 'Mise à jour des projets depuis l’atelier';
+const CONFIG_DEFAUT = 'src/data/site-config.json';
+const MESSAGE_DEFAUT = 'Mise à jour depuis l’atelier';
+
+const LANGUES_FICHE = [
+  { code: 'fr', label: 'Français' },
+  { code: 'en', label: 'English' },
+  { code: 'hi', label: 'हिन्दी' },
+];
 
 function lister(valeur) {
   return Array.isArray(valeur) ? valeur.join('\n') : '';
 }
 
 function versBrouillon(project) {
+  const traduction = (valeur) => ({
+    ...valeur,
+    brief: lister(valeur?.brief),
+  });
+
   return {
     ...project,
     stack: lister(project.stack),
     roles: lister(project.roles),
     brief: lister(project.brief),
     links: (project.links || []).map((link) => `${link.label} | ${link.href}`).join('\n'),
+    traductions: {
+      en: traduction(project.traductions?.en),
+      hi: traduction(project.traductions?.hi),
+    },
   };
 }
 
@@ -39,6 +74,7 @@ function depuisBrouillon(brouillon) {
     roles: brouillon.roles,
     brief: brouillon.brief,
     links: brouillon.links,
+    traductions: brouillon.traductions,
   });
 }
 
@@ -170,6 +206,7 @@ function lireGithub() {
     repo: REPO_DEFAUT,
     branch: BRANCHE_DEFAUT,
     path: CHEMIN_DEFAUT,
+    configPath: CONFIG_DEFAUT,
     message: MESSAGE_DEFAUT,
     token: '',
     remember: false,
@@ -189,17 +226,33 @@ function lireGithub() {
   }
 }
 
-function Champ({ label, large = false, children }) {
+function Champ({ label, large = false, aide, children }) {
   return (
     <label className={`atelier-champ${large ? ' atelier-champ--large' : ''}`}>
       <span>{label}</span>
       {children}
+      {aide && <small className="atelier-champ-aide">{aide}</small>}
     </label>
+  );
+}
+
+function Selecteur({ label, valeur, options, onChange, aide, large = false }) {
+  return (
+    <Champ label={label} aide={aide} large={large}>
+      <select value={valeur} onChange={(event) => onChange(event.target.value)}>
+        {options.map((option) => (
+          <option key={option.valeur} value={option.valeur}>{option.label}</option>
+        ))}
+      </select>
+    </Champ>
   );
 }
 
 export default function Atelier() {
   const projects = useProjects();
+  const { apparence, mettreAJour, reinitialiser, setTheme } = useSite();
+  const [onglet, setOnglet] = useState('projets');
+  const [langueFiche, setLangueFiche] = useState('fr');
   const [selection, setSelection] = useState(null);
   const projetSelectionne = projects.find((project) => project.slug === selection) || projects[0] || null;
   const [brouillon, setBrouillon] = useState(() => (
@@ -219,6 +272,12 @@ export default function Atelier() {
   const indexSelection = projetSelectionne
     ? projects.findIndex((project) => project.slug === projetSelectionne.slug)
     : -1;
+  const projetAffiche = langueFiche === 'fr'
+    ? projetSelectionne
+    : {
+        ...projetSelectionne,
+        ...(projetSelectionne?.traductions?.[langueFiche] || {}),
+      };
 
   useEffect(() => {
     if (!projetSelectionne) {
@@ -237,6 +296,7 @@ export default function Atelier() {
         repo: github.repo,
         branch: github.branch,
         path: github.path,
+        configPath: github.configPath,
         message: github.message,
         remember: github.remember,
         token: github.remember ? github.token : '',
@@ -252,11 +312,34 @@ export default function Atelier() {
       hour: '2-digit',
       minute: '2-digit',
     });
-    setJournal((lignes) => [...lignes, `${heure}  ${texte}`].slice(-120));
+    setJournal((lignes) => [...lignes, `${heure}  ${texte}`].slice(-140));
   }
 
   function modifierChamp(champ, valeur) {
     setBrouillon((actuel) => (actuel ? { ...actuel, [champ]: valeur } : actuel));
+    setModifie(true);
+  }
+
+  function valeurTraduction(champ) {
+    if (!brouillon) return '';
+    if (langueFiche === 'fr') return brouillon[champ] ?? '';
+    return brouillon.traductions?.[langueFiche]?.[champ] ?? '';
+  }
+
+  function modifierTraduction(champ, valeur) {
+    setBrouillon((actuel) => {
+      if (!actuel) return actuel;
+      return {
+        ...actuel,
+        traductions: {
+          ...actuel.traductions,
+          [langueFiche]: {
+            ...actuel.traductions?.[langueFiche],
+            [champ]: valeur,
+          },
+        },
+      };
+    });
     setModifie(true);
   }
 
@@ -306,6 +389,7 @@ export default function Atelier() {
     const projet = { ...nouveau, slug };
     setProjects([...projects, projet]);
     setSelection(projet.slug);
+    setLangueFiche('fr');
     setMessage('Nouveau projet créé. Complétez les champs puis enregistrez.');
   }
 
@@ -368,7 +452,7 @@ export default function Atelier() {
     setProjects(suivants);
   }
 
-  function reinitialiser() {
+  function reinitialiserProjets() {
     if (!window.confirm('Revenir aux projets livrés avec le site ? Les modifications de ce navigateur seront supprimées.')) {
       return;
     }
@@ -389,17 +473,22 @@ export default function Atelier() {
       return;
     }
 
-    const contenu = `${JSON.stringify(liste, null, 2)}\n`;
+    const contenu = `${JSON.stringify({
+      version: 2,
+      exporteLe: new Date().toISOString(),
+      projects: liste,
+      apparence,
+    }, null, 2)}\n`;
     const blob = new Blob([contenu], { type: 'application/json' });
     const adresse = URL.createObjectURL(blob);
     const lien = document.createElement('a');
     lien.href = adresse;
-    lien.download = `projects-${new Date().toISOString().slice(0, 10)}.json`;
+    lien.download = `atelier-portfolio-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(lien);
     lien.click();
     lien.remove();
     URL.revokeObjectURL(adresse);
-    setMessage('Export JSON téléchargé.');
+    setMessage('Export téléchargé : projets et apparence dans un seul fichier.');
   }
 
   async function importer(event) {
@@ -410,22 +499,38 @@ export default function Atelier() {
     try {
       const texte = await fichier.text();
       const donnees = JSON.parse(texte);
-      const brut = Array.isArray(donnees) ? donnees : donnees.projects;
-      const liste = normalizeProjects(brut);
+      const brut = Array.isArray(donnees) ? donnees : donnees.projects || donnees.projets;
+      const liste = brut ? normalizeProjects(brut) : null;
+      const apparenceImportee = !Array.isArray(donnees) && donnees.apparence
+        ? normaliserApparence(donnees.apparence)
+        : null;
 
-      if (!liste) {
-        setMessage('Ce fichier ne contient pas une liste de projets.');
+      if (!liste && !apparenceImportee) {
+        setMessage('Ce fichier ne contient ni projets ni apparence exploitables.');
         return;
       }
 
-      if (!window.confirm(`Remplacer les ${projects.length} projets actuels par ${liste.length} projet(s) importé(s) ?`)) {
+      const resume = [
+        liste ? `${liste.length} projet(s)` : null,
+        apparenceImportee ? 'l’apparence complète' : null,
+      ].filter(Boolean).join(' et ');
+
+      if (!window.confirm(`Remplacer les contenus actuels par ${resume} ?`)) {
         return;
       }
 
-      setProjects(liste);
-      setSelection(liste[0] ? liste[0].slug : null);
-      setModifie(false);
-      setMessage('Import JSON terminé.');
+      if (liste) {
+        setProjects(liste);
+        setSelection(liste[0] ? liste[0].slug : null);
+        setModifie(false);
+      }
+
+      if (apparenceImportee) {
+        setApparence(apparenceImportee);
+        setTheme(apparenceImportee.theme.defaut);
+      }
+
+      setMessage(`Import terminé : ${resume}.`);
     } catch (erreur) {
       setMessage(`Import impossible : ${erreur.message}`);
     }
@@ -459,6 +564,42 @@ export default function Atelier() {
     setGithub((actuel) => ({ ...actuel, [champ]: valeur }));
   }
 
+  function enregistrerApparence(partiel, texte = 'Apparence enregistrée dans ce navigateur.') {
+    mettreAJour(partiel);
+    setMessage(texte);
+  }
+
+  function reinitialiserApparence() {
+    if (!window.confirm('Revenir à l’apparence livrée avec le site ? Les réglages de ce navigateur seront supprimés.')) {
+      return;
+    }
+
+    const config = reinitialiser();
+    setTheme(config.theme.defaut);
+    setMessage('Apparence réinitialisée.');
+  }
+
+  function deplacerSection(index, direction) {
+    const suivantes = [...apparence.sectionsAccueil];
+    const cible = index + direction;
+    if (cible < 0 || cible >= suivantes.length) return;
+
+    const [element] = suivantes.splice(index, 1);
+    suivantes.splice(cible, 0, element);
+    enregistrerApparence({ sectionsAccueil: suivantes }, 'Ordre des sections mis à jour.');
+  }
+
+  function basculerSection(id, visible) {
+    const suivantes = apparence.sectionsAccueil.map((section) => (
+      section.id === id ? { ...section, visible } : section
+    ));
+    enregistrerApparence({ sectionsAccueil: suivantes }, 'Visibilité des sections mise à jour.');
+  }
+
+  function modifierAnimation(zone, valeur) {
+    enregistrerApparence({ animations: { zones: { [zone]: valeur } } }, 'Animation mise à jour.');
+  }
+
   async function requeteGithub(chemin, options = {}) {
     const entetes = {
       Accept: 'application/vnd.github+json',
@@ -489,8 +630,12 @@ export default function Atelier() {
       setMessage('Le dépôt doit être indiqué sous la forme propriétaire/dépôt.');
       return false;
     }
-    if (!github.path.trim()) {
-      setMessage('Indiquez le chemin du fichier JSON dans le dépôt.');
+    if (!github.path.trim() || !github.configPath.trim()) {
+      setMessage('Indiquez les deux chemins de fichier dans le dépôt.');
+      return false;
+    }
+    if (github.path.trim() === github.configPath.trim()) {
+      setMessage('Les fichiers des projets et de l’apparence doivent être différents.');
       return false;
     }
     return true;
@@ -586,13 +731,23 @@ export default function Atelier() {
       }
 
       journaliser(`Mise à jour de ${github.path}…`);
-      const sha = await recupererSha(github.path);
-      const contenu = `${JSON.stringify(liste, null, 2)}\n`;
-      const reponse = await envoyerFichier(
+      const shaProjets = await recupererSha(github.path);
+      const contenuProjets = `${JSON.stringify(liste, null, 2)}\n`;
+      const reponseProjets = await envoyerFichier(
         github.path,
-        base64EnUtf8(contenu),
-        github.message.trim() || MESSAGE_DEFAUT,
-        sha
+        base64EnUtf8(contenuProjets),
+        `${github.message.trim() || MESSAGE_DEFAUT} — projets`,
+        shaProjets
+      );
+
+      journaliser(`Mise à jour de ${github.configPath}…`);
+      const shaConfig = await recupererSha(github.configPath);
+      const contenuConfig = `${JSON.stringify(apparence, null, 2)}\n`;
+      const reponseConfig = await envoyerFichier(
+        github.configPath,
+        base64EnUtf8(contenuConfig),
+        `${github.message.trim() || MESSAGE_DEFAUT} — apparence`,
+        shaConfig
       );
 
       const projetFinal = liste.find((project) => project.slug === slugSelectionne) || liste[0] || null;
@@ -603,13 +758,14 @@ export default function Atelier() {
       setModifie(false);
       setDerniereSauvegarde(Date.now());
 
-      if (reponse.commit?.html_url) {
-        setCommitUrl(reponse.commit.html_url);
-        journaliser('Commit créé sur GitHub.');
+      const urlCommit = reponseConfig.commit?.html_url || reponseProjets.commit?.html_url;
+      if (urlCommit) {
+        setCommitUrl(urlCommit);
+        journaliser('Commits créés sur GitHub.');
       }
 
       journaliser('Publication terminée. Netlify reconstruira le site si le dépôt est connecté.');
-      setMessage('Publication GitHub réussie.');
+      setMessage('Publication GitHub réussie : projets et apparence sont à jour.');
     } catch (erreur) {
       journaliser(`Erreur : ${erreur.message}`);
       setMessage(`Publication impossible : ${erreur.message}`);
@@ -620,12 +776,13 @@ export default function Atelier() {
 
   const occupe = publication || testEnCours;
   const modifieDepuis = derniereSauvegarde ? dateCourte(derniereSauvegarde) : null;
+  const estTraduction = langueFiche !== 'fr';
 
   return (
     <div className="atelier">
-      <Helmet>
+      <Helmet defer={false}>
         <html lang="fr" />
-        <title>Atelier — Beyond31</title>
+        <title>Atelier — Huriel Nguimbi Nguimbi</title>
         <meta name="robots" content="noindex,nofollow" />
         <meta name="referrer" content="no-referrer" />
       </Helmet>
@@ -633,7 +790,7 @@ export default function Atelier() {
       <header className="atelier-entete">
         <div className="atelier-entete-gauche">
           <span className="atelier-titre">Atelier</span>
-          <span className="atelier-sous-titre">beyond31 / projets</span>
+          <span className="atelier-sous-titre">contenu, apparence, publication</span>
         </div>
 
         <div className="atelier-actions">
@@ -642,16 +799,18 @@ export default function Atelier() {
           <button type="button" className="atelier-bouton" onClick={() => fichierJson.current?.click()}>
             Importer
           </button>
-          <button
-            type="button"
-            className="atelier-bouton atelier-bouton--primaire"
-            onClick={enregistrer}
-            disabled={!modifie || !brouillon}
-          >
-            Enregistrer
-          </button>
+          {onglet === 'projets' && (
+            <button
+              type="button"
+              className="atelier-bouton atelier-bouton--primaire"
+              onClick={enregistrer}
+              disabled={!modifie || !brouillon}
+            >
+              Enregistrer
+            </button>
+          )}
           <span className={modifie ? 'atelier-etat atelier-etat--modifie' : 'atelier-etat'}>
-            {modifie ? 'Modifications non enregistrées' : 'À jour'}
+            {modifie ? 'Projet non enregistré' : 'À jour'}
           </span>
         </div>
 
@@ -664,400 +823,761 @@ export default function Atelier() {
         />
       </header>
 
-      <div className="atelier-corps">
-        <aside className="atelier-liste">
-          <div className="atelier-liste-entete">
-            <h2>Projets</h2>
-            <button type="button" className="atelier-bouton atelier-bouton--large" onClick={ajouterProjet}>
-              Nouveau projet
-            </button>
-          </div>
+      <nav className="atelier-onglets" aria-label="Sections de l’atelier">
+        {[
+          { id: 'projets', label: 'Projets' },
+          { id: 'apparence', label: 'Apparence' },
+          { id: 'publication', label: 'Publication' },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={onglet === item.id ? 'atelier-onglet atelier-onglet--actif' : 'atelier-onglet'}
+            aria-current={onglet === item.id ? 'page' : undefined}
+            onClick={() => {
+              setOnglet(item.id);
+              setMessage('');
+            }}
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
 
-          <div className="atelier-projets">
-            {projects.length === 0 && (
-              <p className="atelier-note">Aucun projet. Créez une première fiche.</p>
-            )}
-
-            {projects.map((project) => (
-              <button
-                key={project.slug}
-                type="button"
-                className={`atelier-projet${projetSelectionne && project.slug === projetSelectionne.slug ? ' atelier-projet--actif' : ''}`}
-                onClick={() => choisirProjet(project.slug)}
-              >
-                <strong>{project.name || 'Projet sans nom'}</strong>
-                <span>
-                  {projectCategories[project.category] || project.category}
-                  {project.year ? ` · ${project.year}` : ''}
-                  {project.status ? ` · ${project.status}` : ''}
-                </span>
+      {onglet === 'projets' && (
+        <div className="atelier-corps">
+          <aside className="atelier-liste">
+            <div className="atelier-liste-entete">
+              <h2>Projets</h2>
+              <button type="button" className="atelier-bouton atelier-bouton--large" onClick={ajouterProjet}>
+                Nouveau projet
               </button>
-            ))}
-          </div>
-
-          <div className="atelier-liste-pied">
-            <p className="atelier-note">
-              Les modifications restent dans ce navigateur. Publiez-les pour les envoyer sur GitHub.
-            </p>
-            <button type="button" className="atelier-bouton atelier-bouton--danger" onClick={reinitialiser}>
-              Réinitialiser
-            </button>
-          </div>
-        </aside>
-
-        <main className="atelier-editeur">
-          {!brouillon || !projetSelectionne ? (
-            <div className="atelier-vide">
-              <h1>Atelier</h1>
-              <p>Aucun projet sélectionné. Créez un projet depuis la liste.</p>
             </div>
-          ) : (
-            <>
-              <div className="atelier-editeur-entete">
-                <div>
-                  <h1>{projetSelectionne.name || 'Projet sans nom'}</h1>
-                  <p>
-                    {projetSelectionne.slug}
-                    {modifieDepuis ? ` — dernier enregistrement à ${modifieDepuis}` : ''}
-                  </p>
-                </div>
 
-                <div className="atelier-toolbar">
-                  <button
-                    type="button"
-                    className="atelier-bouton atelier-bouton--petit"
-                    onClick={() => deplacerProjet(-1)}
-                    disabled={indexSelection <= 0}
-                  >
-                    Monter
-                  </button>
-                  <button
-                    type="button"
-                    className="atelier-bouton atelier-bouton--petit"
-                    onClick={() => deplacerProjet(1)}
-                    disabled={indexSelection < 0 || indexSelection >= projects.length - 1}
-                  >
-                    Descendre
-                  </button>
-                  <button type="button" className="atelier-bouton atelier-bouton--petit" onClick={dupliquerProjet}>
-                    Dupliquer
-                  </button>
-                  <a
-                    className="atelier-bouton atelier-bouton--petit"
-                    href={`/projets/${projetSelectionne.slug}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Voir la fiche
-                  </a>
-                  <button
-                    type="button"
-                    className="atelier-bouton atelier-bouton--petit atelier-bouton--danger"
-                    onClick={supprimerProjet}
-                  >
-                    Supprimer
-                  </button>
-                </div>
+            <div className="atelier-projets">
+              {projects.length === 0 && (
+                <p className="atelier-note">Aucun projet. Créez une première fiche.</p>
+              )}
+
+              {projects.map((project) => (
+                <button
+                  key={project.slug}
+                  type="button"
+                  className={`atelier-projet${projetSelectionne && project.slug === projetSelectionne.slug ? ' atelier-projet--actif' : ''}`}
+                  onClick={() => choisirProjet(project.slug)}
+                >
+                  <strong>{project.name || 'Projet sans nom'}</strong>
+                  <span>
+                    {projectCategories[project.category] || project.category}
+                    {project.year ? ` · ${project.year}` : ''}
+                    {project.status ? ` · ${project.status}` : ''}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div className="atelier-liste-pied">
+              <p className="atelier-note">
+                Les modifications restent dans ce navigateur. Publiez-les pour les envoyer sur GitHub.
+              </p>
+              <button type="button" className="atelier-bouton atelier-bouton--danger" onClick={reinitialiserProjets}>
+                Réinitialiser les projets
+              </button>
+            </div>
+          </aside>
+
+          <main className="atelier-editeur">
+            {!brouillon || !projetSelectionne ? (
+              <div className="atelier-vide">
+                <h1>Atelier</h1>
+                <p>Aucun projet sélectionné. Créez un projet depuis la liste.</p>
               </div>
-
-              {message && <p className="atelier-message">{message}</p>}
-
-              <section className="atelier-section">
-                <h2>Identité</h2>
-                <div className="atelier-champs">
-                  <Champ label="Nom">
-                    <input
-                      type="text"
-                      value={brouillon.name}
-                      onChange={(event) => modifierChamp('name', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Identifiant dans l’adresse (slug)">
-                    <input
-                      type="text"
-                      value={brouillon.slug}
-                      onChange={(event) => modifierChamp('slug', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Catégorie">
-                    <select
-                      value={brouillon.category}
-                      onChange={(event) => modifierChamp('category', event.target.value)}
-                    >
-                      {Object.entries(projectCategories).map(([valeur, libelle]) => (
-                        <option key={valeur} value={valeur}>{libelle}</option>
-                      ))}
-                    </select>
-                  </Champ>
-                  <Champ label="Année">
-                    <input
-                      type="text"
-                      value={brouillon.year}
-                      onChange={(event) => modifierChamp('year', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Statut">
-                    <input
-                      type="text"
-                      value={brouillon.status}
-                      onChange={(event) => modifierChamp('status', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Type de projet">
-                    <input
-                      type="text"
-                      value={brouillon.kind}
-                      onChange={(event) => modifierChamp('kind', event.target.value)}
-                    />
-                  </Champ>
-                </div>
-              </section>
-
-              <section className="atelier-section">
-                <h2>Présentation</h2>
-                <div className="atelier-champs">
-                  <Champ label="Accroche" large>
-                    <input
-                      type="text"
-                      value={brouillon.headline}
-                      onChange={(event) => modifierChamp('headline', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Résumé pour la page Projets" large>
-                    <textarea
-                      value={brouillon.preview}
-                      onChange={(event) => modifierChamp('preview', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Contexte" large>
-                    <textarea
-                      value={brouillon.intro}
-                      onChange={(event) => modifierChamp('intro', event.target.value)}
-                    />
-                  </Champ>
-                </div>
-              </section>
-
-              <section className="atelier-section">
-                <h2>Image</h2>
-                <div className="atelier-image-grille">
-                  <div className="atelier-apercu">
-                    {brouillon.image ? (
-                      <img src={brouillon.image} alt={brouillon.imageAlt || 'Aperçu du projet'} />
-                    ) : (
-                      <span>Aucune image</span>
-                    )}
+            ) : (
+              <>
+                <div className="atelier-editeur-entete">
+                  <div>
+                    <h1>{projetAffiche?.name || 'Projet sans nom'}</h1>
+                    <p>
+                      {projetSelectionne.slug}
+                      {modifieDepuis ? ` — dernier enregistrement à ${modifieDepuis}` : ''}
+                    </p>
                   </div>
 
+                  <div className="atelier-toolbar">
+                    <button
+                      type="button"
+                      className="atelier-bouton atelier-bouton--petit"
+                      onClick={() => deplacerProjet(-1)}
+                      disabled={indexSelection <= 0}
+                    >
+                      Monter
+                    </button>
+                    <button
+                      type="button"
+                      className="atelier-bouton atelier-bouton--petit"
+                      onClick={() => deplacerProjet(1)}
+                      disabled={indexSelection < 0 || indexSelection >= projects.length - 1}
+                    >
+                      Descendre
+                    </button>
+                    <button type="button" className="atelier-bouton atelier-bouton--petit" onClick={dupliquerProjet}>
+                      Dupliquer
+                    </button>
+                    <a
+                      className="atelier-bouton atelier-bouton--petit"
+                      href={`/projets/${projetSelectionne.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Voir la fiche
+                    </a>
+                    <button
+                      type="button"
+                      className="atelier-bouton atelier-bouton--petit atelier-bouton--danger"
+                      onClick={supprimerProjet}
+                    >
+                      Supprimer
+                    </button>
+                  </div>
+                </div>
+
+                {message && <p className="atelier-message">{message}</p>}
+
+                <div className="atelier-langues">
+                  <span>Langue de la fiche</span>
+                  <div className="atelier-langues-boutons" role="group" aria-label="Langue de la fiche">
+                    {LANGUES_FICHE.map((langue) => (
+                      <button
+                        key={langue.code}
+                        type="button"
+                        className={langueFiche === langue.code ? 'atelier-langue atelier-langue--actif' : 'atelier-langue'}
+                        aria-pressed={langueFiche === langue.code}
+                        onClick={() => setLangueFiche(langue.code)}
+                      >
+                        {langue.label}
+                      </button>
+                    ))}
+                  </div>
+                  {estTraduction && (
+                    <p className="atelier-aide">
+                      Les champs laissés vides reprennent automatiquement le français sur le site.
+                    </p>
+                  )}
+                </div>
+
+                {!estTraduction && (
+                  <>
+                    <section className="atelier-section">
+                      <h2>Identité</h2>
+                      <div className="atelier-champs">
+                        <Champ label="Nom">
+                          <input
+                            type="text"
+                            value={brouillon.name}
+                            onChange={(event) => modifierChamp('name', event.target.value)}
+                          />
+                        </Champ>
+                        <Champ label="Identifiant dans l’adresse (slug)">
+                          <input
+                            type="text"
+                            value={brouillon.slug}
+                            onChange={(event) => modifierChamp('slug', event.target.value)}
+                          />
+                        </Champ>
+                        <Champ label="Catégorie">
+                          <select
+                            value={brouillon.category}
+                            onChange={(event) => modifierChamp('category', event.target.value)}
+                          >
+                            {Object.entries(projectCategories).map(([valeur, libelle]) => (
+                              <option key={valeur} value={valeur}>{libelle}</option>
+                            ))}
+                          </select>
+                        </Champ>
+                        <Champ label="Année">
+                          <input
+                            type="text"
+                            value={brouillon.year}
+                            onChange={(event) => modifierChamp('year', event.target.value)}
+                          />
+                        </Champ>
+                        <Champ label="Statut">
+                          <input
+                            type="text"
+                            value={brouillon.status}
+                            onChange={(event) => modifierChamp('status', event.target.value)}
+                          />
+                        </Champ>
+                        <Champ label="Type de projet">
+                          <input
+                            type="text"
+                            value={brouillon.kind}
+                            onChange={(event) => modifierChamp('kind', event.target.value)}
+                          />
+                        </Champ>
+                      </div>
+                    </section>
+
+                    <section className="atelier-section">
+                      <h2>Présentation</h2>
+                      <div className="atelier-champs">
+                        <Champ label="Accroche" large>
+                          <input
+                            type="text"
+                            value={brouillon.headline}
+                            onChange={(event) => modifierChamp('headline', event.target.value)}
+                          />
+                        </Champ>
+                        <Champ label="Résumé pour la page Projets" large>
+                          <textarea
+                            value={brouillon.preview}
+                            onChange={(event) => modifierChamp('preview', event.target.value)}
+                          />
+                        </Champ>
+                        <Champ label="Contexte" large>
+                          <textarea
+                            value={brouillon.intro}
+                            onChange={(event) => modifierChamp('intro', event.target.value)}
+                          />
+                        </Champ>
+                      </div>
+                    </section>
+
+                    <section className="atelier-section">
+                      <h2>Image</h2>
+                      <div className="atelier-image-grille">
+                        <div className="atelier-apercu">
+                          {brouillon.image ? (
+                            <img src={brouillon.image} alt={brouillon.imageAlt || 'Aperçu du projet'} />
+                          ) : (
+                            <span>Aucune image</span>
+                          )}
+                        </div>
+
+                        <div className="atelier-champs">
+                          <Champ label="Fichier image" large>
+                            <input className="atelier-fichier" type="file" accept="image/*" onChange={choisirImage} />
+                          </Champ>
+                          <Champ label="Chemin de l’image" large>
+                            <input
+                              type="text"
+                              value={brouillon.image}
+                              onChange={(event) => modifierChamp('image', event.target.value)}
+                              placeholder="/images/nom-de-l-image.jpg"
+                            />
+                          </Champ>
+                          <Champ label="Description de l’image" large>
+                            <input
+                              type="text"
+                              value={brouillon.imageAlt}
+                              onChange={(event) => modifierChamp('imageAlt', event.target.value)}
+                            />
+                          </Champ>
+                          <div className="atelier-champ atelier-champ--large">
+                            <button
+                              type="button"
+                              className="atelier-bouton atelier-bouton--petit"
+                              onClick={() => modifierChamp('image', '')}
+                            >
+                              Retirer l’image
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="atelier-champs atelier-champs--images">
+                        <Selecteur
+                          label="Forme de l’image"
+                          valeur={brouillon.forme}
+                          options={[{ valeur: 'auto', label: 'Réglage global' }, ...FORMES_IMAGE]}
+                          onChange={(valeur) => modifierChamp('forme', valeur)}
+                        />
+                        <Selecteur
+                          label="Cadrage"
+                          valeur={brouillon.cadrage}
+                          options={[{ valeur: 'auto', label: 'Réglage global' }, ...CADRAGES_IMAGE]}
+                          onChange={(valeur) => modifierChamp('cadrage', valeur)}
+                        />
+                        <Selecteur
+                          label="Ajustement"
+                          valeur={brouillon.ajustement}
+                          options={[{ valeur: 'auto', label: 'Réglage global' }, ...AJUSTEMENTS_IMAGE]}
+                          onChange={(valeur) => modifierChamp('ajustement', valeur)}
+                        />
+                        <Selecteur
+                          label="Teinte"
+                          valeur={brouillon.teinte}
+                          options={[{ valeur: 'auto', label: 'Réglage global' }, ...TEINTES_IMAGE]}
+                          onChange={(valeur) => modifierChamp('teinte', valeur)}
+                        />
+                      </div>
+
+                      <p className="atelier-aide">
+                        L’image est compressée et conservée dans le navigateur. À la publication, elle est envoyée dans
+                        <code> public/images</code>, puis remplacée par son adresse définitive.
+                        {fichierImage ? ` Dernier fichier choisi : ${fichierImage}.` : ''}
+                      </p>
+                    </section>
+                  </>
+                )}
+
+                {estTraduction && (
+                  <section className="atelier-section">
+                    <h2>Identité traduite</h2>
+                    <div className="atelier-champs">
+                      <Champ label="Nom">
+                        <input
+                          type="text"
+                          value={valeurTraduction('name')}
+                          onChange={(event) => modifierTraduction('name', event.target.value)}
+                        />
+                      </Champ>
+                      <Champ label="Statut">
+                        <input
+                          type="text"
+                          value={valeurTraduction('status')}
+                          onChange={(event) => modifierTraduction('status', event.target.value)}
+                        />
+                      </Champ>
+                      <Champ label="Type de projet">
+                        <input
+                          type="text"
+                          value={valeurTraduction('kind')}
+                          onChange={(event) => modifierTraduction('kind', event.target.value)}
+                        />
+                      </Champ>
+                      <Champ label="Description de l’image">
+                        <input
+                          type="text"
+                          value={valeurTraduction('imageAlt')}
+                          onChange={(event) => modifierTraduction('imageAlt', event.target.value)}
+                        />
+                      </Champ>
+                    </div>
+                  </section>
+                )}
+
+                {estTraduction && (
+                  <section className="atelier-section">
+                    <h2>Présentation traduite</h2>
+                    <div className="atelier-champs">
+                      <Champ label="Accroche" large>
+                        <input
+                          type="text"
+                          value={valeurTraduction('headline')}
+                          onChange={(event) => modifierTraduction('headline', event.target.value)}
+                        />
+                      </Champ>
+                      <Champ label="Résumé pour la page Projets" large>
+                        <textarea
+                          value={valeurTraduction('preview')}
+                          onChange={(event) => modifierTraduction('preview', event.target.value)}
+                        />
+                      </Champ>
+                      <Champ label="Contexte" large>
+                        <textarea
+                          value={valeurTraduction('intro')}
+                          onChange={(event) => modifierTraduction('intro', event.target.value)}
+                        />
+                      </Champ>
+                    </div>
+                  </section>
+                )}
+
+                <section className="atelier-section">
+                  <h2>{estTraduction ? 'Récit traduit' : 'Récit'}</h2>
                   <div className="atelier-champs">
-                    <Champ label="Fichier image" large>
-                      <input className="atelier-fichier" type="file" accept="image/*" onChange={choisirImage} />
-                    </Champ>
-                    <Champ label="Chemin de l’image" large>
-                      <input
-                        type="text"
-                        value={brouillon.image}
-                        onChange={(event) => modifierChamp('image', event.target.value)}
-                        placeholder="/images/nom-de-l-image.jpg"
+                    <Champ label="Le problème de départ" large>
+                      <textarea
+                        value={valeurTraduction('challenge')}
+                        onChange={(event) => (estTraduction
+                          ? modifierTraduction('challenge', event.target.value)
+                          : modifierChamp('challenge', event.target.value))}
                       />
                     </Champ>
-                    <Champ label="Description de l’image" large>
-                      <input
-                        type="text"
-                        value={brouillon.imageAlt}
-                        onChange={(event) => modifierChamp('imageAlt', event.target.value)}
+                    <Champ label="Ce que le projet devait faire (une ligne par point)" large>
+                      <textarea
+                        value={valeurTraduction('brief')}
+                        onChange={(event) => (estTraduction
+                          ? modifierTraduction('brief', event.target.value)
+                          : modifierChamp('brief', event.target.value))}
                       />
                     </Champ>
-                    <div className="atelier-champ atelier-champ--large">
+                    <Champ label="L’approche" large>
+                      <textarea
+                        value={valeurTraduction('approach')}
+                        onChange={(event) => (estTraduction
+                          ? modifierTraduction('approach', event.target.value)
+                          : modifierChamp('approach', event.target.value))}
+                      />
+                    </Champ>
+                    <Champ label="La construction" large>
+                      <textarea
+                        value={valeurTraduction('build')}
+                        onChange={(event) => (estTraduction
+                          ? modifierTraduction('build', event.target.value)
+                          : modifierChamp('build', event.target.value))}
+                      />
+                    </Champ>
+                    <Champ label="Ce que j’en retiens" large>
+                      <textarea
+                        value={valeurTraduction('learnings')}
+                        onChange={(event) => (estTraduction
+                          ? modifierTraduction('learnings', event.target.value)
+                          : modifierChamp('learnings', event.target.value))}
+                      />
+                    </Champ>
+                  </div>
+                </section>
+
+                {!estTraduction && (
+                  <section className="atelier-section">
+                    <h2>Technique et liens</h2>
+                    <div className="atelier-champs">
+                      <Champ label="Outils (un par ligne)">
+                        <textarea
+                          value={brouillon.stack}
+                          onChange={(event) => modifierChamp('stack', event.target.value)}
+                        />
+                      </Champ>
+                      <Champ label="Rôles (un par ligne)">
+                        <textarea
+                          value={brouillon.roles}
+                          onChange={(event) => modifierChamp('roles', event.target.value)}
+                        />
+                      </Champ>
+                      <Champ label="Adresse du site">
+                        <input
+                          type="url"
+                          value={brouillon.url}
+                          onChange={(event) => modifierChamp('url', event.target.value)}
+                          placeholder="https://exemple.fr"
+                        />
+                      </Champ>
+                      <Champ label="Liens (Libellé | adresse, un par ligne)">
+                        <textarea
+                          value={brouillon.links}
+                          onChange={(event) => modifierChamp('links', event.target.value)}
+                          placeholder="Voir le projet | https://exemple.fr"
+                        />
+                      </Champ>
+                    </div>
+                  </section>
+                )}
+              </>
+            )}
+          </main>
+        </div>
+      )}
+
+      {onglet === 'apparence' && (
+        <main className="atelier-panneau">
+          {message && <p className="atelier-message">{message}</p>}
+
+          <div className="atelier-editeur-entete">
+            <div>
+              <h1>Apparence du site</h1>
+              <p>Chaque réglage est enregistré dans ce navigateur et repris par le site public.</p>
+            </div>
+            <div className="atelier-toolbar">
+              <a className="atelier-bouton atelier-bouton--petit" href="/" target="_blank" rel="noopener noreferrer">
+                Voir le site
+              </a>
+              <button
+                type="button"
+                className="atelier-bouton atelier-bouton--petit atelier-bouton--danger"
+                onClick={reinitialiserApparence}
+              >
+                Réinitialiser l’apparence
+              </button>
+            </div>
+          </div>
+
+          <section className="atelier-section">
+            <h2>Thème et couleur</h2>
+            <div className="atelier-champs">
+              <Selecteur
+                label="Thème par défaut"
+                valeur={apparence.theme.defaut}
+                options={THEMES}
+                onChange={(valeur) => {
+                  enregistrerApparence({ theme: { defaut: valeur } }, 'Thème par défaut mis à jour.');
+                  setTheme(valeur);
+                }}
+                aide="Le visiteur peut toujours basculer clair / sombre depuis l’en-tête."
+              />
+              <Selecteur
+                label="Couleur d’accent"
+                valeur={apparence.theme.accent}
+                options={ACCENTS}
+                onChange={(valeur) => enregistrerApparence({ theme: { accent: valeur } }, 'Couleur d’accent mise à jour.')}
+              />
+              <Selecteur
+                label="Densité générale"
+                valeur={apparence.densite}
+                options={DENSITES}
+                onChange={(valeur) => enregistrerApparence({ densite: valeur }, 'Densité mise à jour.')}
+              />
+            </div>
+          </section>
+
+          <section className="atelier-section">
+            <h2>Agencement</h2>
+            <div className="atelier-champs">
+              <Selecteur
+                label="Ouverture de l’accueil"
+                valeur={apparence.layout.accueil}
+                options={LAYOUTS_ACCUEIL}
+                onChange={(valeur) => enregistrerApparence({ layout: { accueil: valeur } }, 'Ouverture mise à jour.')}
+              />
+              <Selecteur
+                label="Liste des projets"
+                valeur={apparence.layout.projets}
+                options={LAYOUTS_PROJETS}
+                onChange={(valeur) => enregistrerApparence({ layout: { projets: valeur } }, 'Liste des projets mise à jour.')}
+              />
+              <Selecteur
+                label="En-tête"
+                valeur={apparence.layout.entete}
+                options={LAYOUTS_ENTETE}
+                onChange={(valeur) => enregistrerApparence({ layout: { entete: valeur } }, 'En-tête mis à jour.')}
+              />
+            </div>
+          </section>
+
+          <section className="atelier-section">
+            <h2>Forme des images</h2>
+            <p className="atelier-aide">
+              Ces réglages s’appliquent aux images qui n’ont pas de réglage propre dans leur fiche projet.
+            </p>
+            <div className="atelier-champs">
+              <Selecteur
+                label="Forme"
+                valeur={apparence.images.forme}
+                options={FORMES_IMAGE}
+                onChange={(valeur) => enregistrerApparence({ images: { forme: valeur } }, 'Forme des images mise à jour.')}
+              />
+              <Selecteur
+                label="Cadrage"
+                valeur={apparence.images.cadrage}
+                options={CADRAGES_IMAGE}
+                onChange={(valeur) => enregistrerApparence({ images: { cadrage: valeur } }, 'Cadrage mis à jour.')}
+              />
+              <Selecteur
+                label="Ajustement"
+                valeur={apparence.images.ajustement}
+                options={AJUSTEMENTS_IMAGE}
+                onChange={(valeur) => enregistrerApparence({ images: { ajustement: valeur } }, 'Ajustement mis à jour.')}
+              />
+              <Selecteur
+                label="Teinte"
+                valeur={apparence.images.teinte}
+                options={TEINTES_IMAGE}
+                onChange={(valeur) => enregistrerApparence({ images: { teinte: valeur } }, 'Teinte mise à jour.')}
+              />
+            </div>
+          </section>
+
+          <section className="atelier-section">
+            <h2>Animations</h2>
+            <div className="atelier-champs">
+              <div className="atelier-champ atelier-champ--large atelier-case">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={apparence.animations.actif}
+                    onChange={(event) => enregistrerApparence(
+                      { animations: { actif: event.target.checked } },
+                      event.target.checked ? 'Animations activées.' : 'Animations désactivées.'
+                    )}
+                  />
+                  Activer les animations au défilement
+                </label>
+              </div>
+              <Selecteur
+                label="Intensité"
+                valeur={apparence.animations.intensite}
+                options={INTENSITES_ANIMATION}
+                onChange={(valeur) => enregistrerApparence({ animations: { intensite: valeur } }, 'Intensité mise à jour.')}
+                aide="Le réglage système « réduire les animations » reste prioritaire."
+              />
+            </div>
+
+            <div className="atelier-animations">
+              {ZONES_ANIMATION.map((zone) => (
+                <Selecteur
+                  key={zone.id}
+                  label={zone.label}
+                  valeur={apparence.animations.zones[zone.id]}
+                  options={ANIMATIONS}
+                  onChange={(valeur) => modifierAnimation(zone.id, valeur)}
+                />
+              ))}
+            </div>
+          </section>
+
+          <section className="atelier-section">
+            <h2>Ordre et visibilité des sections d’accueil</h2>
+            <p className="atelier-aide">
+              Utilisez les flèches pour changer l’ordre. Une section décochée disparaît de l’accueil.
+            </p>
+            <ol className="atelier-sections">
+              {apparence.sectionsAccueil.map((section, index) => {
+                const infos = SECTIONS_ACCUEIL.find((item) => item.id === section.id);
+                return (
+                  <li key={section.id}>
+                    <label className="atelier-section-case">
+                      <input
+                        type="checkbox"
+                        checked={section.visible}
+                        onChange={(event) => basculerSection(section.id, event.target.checked)}
+                      />
+                      {infos?.label || section.id}
+                    </label>
+                    <div className="atelier-section-actions">
                       <button
                         type="button"
                         className="atelier-bouton atelier-bouton--petit"
-                        onClick={() => modifierChamp('image', '')}
+                        onClick={() => deplacerSection(index, -1)}
+                        disabled={index === 0}
                       >
-                        Retirer l’image
+                        Monter
+                      </button>
+                      <button
+                        type="button"
+                        className="atelier-bouton atelier-bouton--petit"
+                        onClick={() => deplacerSection(index, 1)}
+                        disabled={index === apparence.sectionsAccueil.length - 1}
+                      >
+                        Descendre
                       </button>
                     </div>
-                  </div>
-                </div>
-                <p className="atelier-aide">
-                  L’image est compressée et conservée dans le navigateur. À la publication, elle est envoyée dans
-                  <code> public/images</code>, puis remplacée par son adresse définitive.
-                  {fichierImage ? ` Dernier fichier choisi : ${fichierImage}.` : ''}
-                </p>
-              </section>
-
-              <section className="atelier-section">
-                <h2>Récit</h2>
-                <div className="atelier-champs">
-                  <Champ label="Le problème de départ" large>
-                    <textarea
-                      value={brouillon.challenge}
-                      onChange={(event) => modifierChamp('challenge', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Ce que le projet devait faire (une ligne par point)" large>
-                    <textarea
-                      value={brouillon.brief}
-                      onChange={(event) => modifierChamp('brief', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="L’approche" large>
-                    <textarea
-                      value={brouillon.approach}
-                      onChange={(event) => modifierChamp('approach', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="La construction" large>
-                    <textarea
-                      value={brouillon.build}
-                      onChange={(event) => modifierChamp('build', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Ce que j’en retiens" large>
-                    <textarea
-                      value={brouillon.learnings}
-                      onChange={(event) => modifierChamp('learnings', event.target.value)}
-                    />
-                  </Champ>
-                </div>
-              </section>
-
-              <section className="atelier-section">
-                <h2>Technique et liens</h2>
-                <div className="atelier-champs">
-                  <Champ label="Outils (un par ligne)">
-                    <textarea
-                      value={brouillon.stack}
-                      onChange={(event) => modifierChamp('stack', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Rôles (un par ligne)">
-                    <textarea
-                      value={brouillon.roles}
-                      onChange={(event) => modifierChamp('roles', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Adresse du site">
-                    <input
-                      type="url"
-                      value={brouillon.url}
-                      onChange={(event) => modifierChamp('url', event.target.value)}
-                      placeholder="https://exemple.fr"
-                    />
-                  </Champ>
-                  <Champ label="Liens (Libellé | adresse, un par ligne)">
-                    <textarea
-                      value={brouillon.links}
-                      onChange={(event) => modifierChamp('links', event.target.value)}
-                      placeholder="Voir le projet | https://exemple.fr"
-                    />
-                  </Champ>
-                </div>
-              </section>
-
-              <section className="atelier-section atelier-publication" id="publication">
-                <h2>Publication GitHub</h2>
-                <p className="atelier-aide">
-                  Le jeton est utilisé uniquement dans ce navigateur. Utilisez un jeton fin, limité à ce dépôt,
-                  avec la permission <strong>Contents : Read and write</strong>. Ne partagez jamais ce jeton.
-                </p>
-
-                <div className="atelier-champs">
-                  <Champ label="Dépôt (propriétaire/dépôt)">
-                    <input
-                      type="text"
-                      value={github.repo}
-                      onChange={(event) => modifierGithub('repo', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Branche">
-                    <input
-                      type="text"
-                      value={github.branch}
-                      onChange={(event) => modifierGithub('branch', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Fichier JSON dans le dépôt">
-                    <input
-                      type="text"
-                      value={github.path}
-                      onChange={(event) => modifierGithub('path', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Message du commit">
-                    <input
-                      type="text"
-                      value={github.message}
-                      onChange={(event) => modifierGithub('message', event.target.value)}
-                    />
-                  </Champ>
-                  <Champ label="Jeton GitHub" large>
-                    <input
-                      type="password"
-                      value={github.token}
-                      onChange={(event) => modifierGithub('token', event.target.value)}
-                      autoComplete="off"
-                      spellCheck={false}
-                      placeholder="github_pat_…"
-                    />
-                  </Champ>
-                  <div className="atelier-champ atelier-champ--large atelier-case">
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={github.remember}
-                        onChange={(event) => modifierGithub('remember', event.target.checked)}
-                      />
-                      Se souvenir du jeton sur cet appareil
-                    </label>
-                  </div>
-                </div>
-
-                <div className="atelier-publication-actions">
-                  <button
-                    type="button"
-                    className="atelier-bouton"
-                    onClick={testerJeton}
-                    disabled={occupe}
-                  >
-                    {testEnCours ? 'Test en cours…' : 'Tester le jeton'}
-                  </button>
-                  <button
-                    type="button"
-                    className="atelier-bouton atelier-bouton--primaire"
-                    onClick={publier}
-                    disabled={occupe}
-                  >
-                    {publication ? 'Publication en cours…' : 'Publier sur GitHub'}
-                  </button>
-                  <a
-                    className="atelier-lien"
-                    href="https://github.com/settings/tokens?type=beta"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Créer un jeton fin
-                  </a>
-                </div>
-
-                {commitUrl && (
-                  <p className="atelier-commit">
-                    Commit publié : <a href={commitUrl} target="_blank" rel="noopener noreferrer">{commitUrl}</a>
-                  </p>
-                )}
-
-                <div className="atelier-journal" aria-live="polite">
-                  {journal.length === 0 ? (
-                    <span className="atelier-note">Aucune opération pour le moment.</span>
-                  ) : (
-                    journal.map((ligne, index) => <p key={`${ligne}-${index}`}>{ligne}</p>)
-                  )}
-                </div>
-              </section>
-            </>
-          )}
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
         </main>
-      </div>
+      )}
+
+      {onglet === 'publication' && (
+        <main className="atelier-panneau">
+          {message && <p className="atelier-message">{message}</p>}
+
+          <div className="atelier-editeur-entete">
+            <div>
+              <h1>Publication GitHub</h1>
+              <p>Les projets, les images et l’apparence partent dans le même dépôt.</p>
+            </div>
+          </div>
+
+          <section className="atelier-section atelier-publication">
+            <p className="atelier-aide">
+              Le jeton est utilisé uniquement dans ce navigateur. Utilisez un jeton fin, limité à ce dépôt,
+              avec la permission <strong>Contents : Read and write</strong>. Ne partagez jamais ce jeton.
+            </p>
+
+            <div className="atelier-champs">
+              <Champ label="Dépôt (propriétaire/dépôt)">
+                <input
+                  type="text"
+                  value={github.repo}
+                  onChange={(event) => modifierGithub('repo', event.target.value)}
+                />
+              </Champ>
+              <Champ label="Branche">
+                <input
+                  type="text"
+                  value={github.branch}
+                  onChange={(event) => modifierGithub('branch', event.target.value)}
+                />
+              </Champ>
+              <Champ label="Fichier des projets">
+                <input
+                  type="text"
+                  value={github.path}
+                  onChange={(event) => modifierGithub('path', event.target.value)}
+                />
+              </Champ>
+              <Champ label="Fichier de l’apparence">
+                <input
+                  type="text"
+                  value={github.configPath}
+                  onChange={(event) => modifierGithub('configPath', event.target.value)}
+                />
+              </Champ>
+              <Champ label="Message du commit" large>
+                <input
+                  type="text"
+                  value={github.message}
+                  onChange={(event) => modifierGithub('message', event.target.value)}
+                />
+              </Champ>
+              <Champ label="Jeton GitHub" large>
+                <input
+                  type="password"
+                  value={github.token}
+                  onChange={(event) => modifierGithub('token', event.target.value)}
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder="github_pat_…"
+                />
+              </Champ>
+              <div className="atelier-champ atelier-champ--large atelier-case">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={github.remember}
+                    onChange={(event) => modifierGithub('remember', event.target.checked)}
+                  />
+                  Se souvenir du jeton sur cet appareil
+                </label>
+              </div>
+            </div>
+
+            <div className="atelier-publication-actions">
+              <button
+                type="button"
+                className="atelier-bouton"
+                onClick={testerJeton}
+                disabled={occupe}
+              >
+                {testEnCours ? 'Test en cours…' : 'Tester le jeton'}
+              </button>
+              <button
+                type="button"
+                className="atelier-bouton atelier-bouton--primaire"
+                onClick={publier}
+                disabled={occupe}
+              >
+                {publication ? 'Publication en cours…' : 'Publier projets et apparence'}
+              </button>
+              <a
+                className="atelier-lien"
+                href="https://github.com/settings/tokens?type=beta"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Créer un jeton fin
+              </a>
+            </div>
+
+            {commitUrl && (
+              <p className="atelier-commit">
+                Commit publié : <a href={commitUrl} target="_blank" rel="noopener noreferrer">{commitUrl}</a>
+              </p>
+            )}
+
+            <div className="atelier-journal" aria-live="polite">
+              {journal.length === 0 ? (
+                <span className="atelier-note">Aucune opération pour le moment.</span>
+              ) : (
+                journal.map((ligne, index) => <p key={`${ligne}-${index}`}>{ligne}</p>)
+              )}
+            </div>
+          </section>
+        </main>
+      )}
     </div>
   );
 }

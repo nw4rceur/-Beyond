@@ -10,7 +10,7 @@
     "preview": "Une application pour les résidences étudiantes qui montre l’état des machines à laver et des sèche-linge, sans installer de matériel supplémentaire.",
     "intro": "Aracore est né dans ma résidence étudiante. Je descendais à la laverie pour découvrir que toutes les machines étaient occupées. L’application permet de voir la disponibilité des machines avant de se déplacer, puis de signaler un cycle en cours ou terminé.",
     "url": "https://aracore.fr",
-    "image": "/images/aracore-cover.jpg",
+    "image": "/images/aracore-cover-navy.jpg",
     "imageAlt": "Trois écrans de l’application Aracore",
     "stack": [
       "Flutter",
@@ -37,10 +37,56 @@
     "learnings": "Aracore m’a obligé à penser au-delà de l’écran : définir des règles, gérer des états qui changent et prévoir les erreurs avant qu’elles arrivent.",
     "links": [
       {
-        "label": "Voir Aracore",
+        "label": "aracore.fr",
         "href": "https://aracore.fr"
       }
-    ]
+    ],
+    "forme": "auto",
+    "cadrage": "auto",
+    "ajustement": "auto",
+    "teinte": "auto",
+    "traductions": {
+      "en": {
+        "name": "Aracore",
+        "status": "In development",
+        "kind": "Mobile app",
+        "headline": "Knowing whether a machine is free before going down to the laundry room.",
+        "preview": "An app for student residences that shows the state of washing machines and dryers without installing extra hardware.",
+        "intro": "Aracore started in my student residence. I kept going down to the laundry room only to find every machine busy. The app shows availability before you leave, then lets residents report a cycle in progress or finished.",
+        "imageAlt": "Three screens from the Aracore app",
+        "challenge": "Avoid unnecessary trips without installing sensors in the residences.",
+        "approach": "The first version relies on reports from residents. I worked on making machine status clear and on rules that prevent inconsistent bookings.",
+        "build": "The app is built with Flutter. Supabase and PostgreSQL store the data and access rules. Firebase handles notifications, and a web version lets people check machines from a browser.",
+        "learnings": "Aracore pushed me beyond the screen: defining rules, handling changing states and anticipating errors before they happen.",
+        "brief": [
+          "See the status of machines in a residence at a glance.",
+          "Report a machine as free, busy or out of service.",
+          "Limit bookings to one machine per person.",
+          "Track a cycle and warn before it ends.",
+          "Keep the app readable on a phone."
+        ]
+      },
+      "hi": {
+        "name": "Aracore",
+        "status": "विकास में",
+        "kind": "मोबाइल ऐप",
+        "headline": "लॉन्ड्री तक जाने से पहले यह जानना कि मशीन खाली है या नहीं।",
+        "preview": "छात्रावासों के लिए एक ऐप जो बिना कोई अतिरिक्त उपकरण लगाए वॉशिंग मशीन और ड्रायर की स्थिति दिखाता है।",
+        "intro": "Aracore मेरे छात्रावास में शुरू हुआ। मैं लॉन्ड्री तक जाता था और पाता था कि सारी मशीनें व्यस्त हैं। ऐप चलने से पहले मशीनों की उपलब्धता दिखाता है, फिर निवासी चल रहा या पूरा हुआ चक्र बता सकते हैं।",
+        "imageAlt": "Aracore ऐप की तीन स्क्रीन",
+        "challenge": "छात्रावासों में सेंसर लगाए बिना बेवजह आने-जाने से बचना।",
+        "approach": "पहला संस्करण निवासियों की जानकारी पर आधारित है। मैंने मशीन की स्थिति को साफ़ रखने और गलत बुकिंग रोकने वाले नियमों पर काम किया।",
+        "build": "ऐप Flutter में बना है। Supabase और PostgreSQL डेटा तथा एक्सेस नियम रखते हैं। Firebase सूचनाओं के लिए है और वेब संस्करण से ब्राउज़र में मशीनें देखी जा सकती हैं।",
+        "learnings": "Aracore ने मुझे स्क्रीन से आगे सोचना सिखाया: नियम तय करना, बदलती स्थितियाँ संभालना और गलतियों को पहले से देखना।",
+        "brief": [
+          "किसी छात्रावास की मशीनों की स्थिति जल्दी देखना।",
+          "मशीन खाली, व्यस्त या खराब बताना।",
+          "एक व्यक्ति के लिए एक ही मशीन की बुकिंग रखना।",
+          "चक्र की अवधि देखना और खत्म होने से पहले चेतावनी देना।",
+          "मोबाइल पर ऐप को पढ़ने में आसान रखना।"
+        ]
+      }
+    }
   },
   {
     "slug": "craph",
@@ -81,9 +127,301 @@
     "learnings": "CRAPH.fr m’a appris à travailler avec une demande extérieure, à intégrer des retours concrets et à reprendre un site après sa publication.",
     "links": [
       {
-        "label": "Voir CRAPH.fr",
+        "label": "craph.fr",
         "href": "https://craph.fr"
       }
-    ]
+    ],
+    "forme": "auto",
+    "cadrage": "auto",
+    "ajustement": "auto",
+    "teinte": "auto",
+    "traductions": {
+      "en": {
+        "name": "CRAPH.fr",
+        "status": "Live",
+        "kind": "Institutional website",
+        "headline": "Making a rehabilitation centre’s services easier to find and understand.",
+        "preview": "Redesign of the website of the Centre for Rehabilitation and Prosthetic and Orthotic Fitting in Libreville, with work on content, navigation and search.",
+        "intro": "CRAPH supports people with disabilities in Libreville. The website needed to present its services, teams and practical information without losing visitors in overly technical language.",
+        "imageAlt": "Mobile preview of the CRAPH website",
+        "challenge": "Present medical and technical activities clearly for patients, families and professionals.",
+        "approach": "I organised the pages around services, the patient journey and ways to get in touch. The design stays quiet to leave room for the centre’s information and photographs.",
+        "build": "The work covered the site structure, responsive build, content editing and the SEO foundations. Search Console is used to follow indexing after launch.",
+        "learnings": "CRAPH.fr taught me to work with an external request, take in concrete feedback and return to a site after it goes live.",
+        "brief": [
+          "Present the centre’s services without unnecessary jargon.",
+          "Make practical information easy to find.",
+          "Adapt reading to mobile.",
+          "Rewrite the texts and page structure.",
+          "Lay clean SEO foundations from launch."
+        ]
+      },
+      "hi": {
+        "name": "CRAPH.fr",
+        "status": "ऑनलाइन",
+        "kind": "संस्थागत वेबसाइट",
+        "headline": "एक पुनर्वास केंद्र की सेवाओं को ढूँढना और समझना आसान बनाना।",
+        "preview": "लिब्रेविल के पुनर्वास तथा कृत्रिम अंग केंद्र की वेबसाइट को नया रूप देना, सामग्री, नेविगेशन और सर्च पर काम के साथ।",
+        "intro": "CRAPH लिब्रेविल में दिव्यांग लोगों के साथ काम करता है। वेबसाइट को अपनी सेवाएँ, टीमें और व्यावहारिक जानकारी इस तरह दिखानी थी कि लोग बहुत तकनीकी भाषा में न उलझें।",
+        "imageAlt": "CRAPH वेबसाइट का मोबाइल पूर्वावलोकन",
+        "challenge": "चिकित्सकीय और तकनीकी गतिविधियों को मरीज़ों, परिवारों और पेशेवरों के लिए साफ़ ढंग से पेश करना।",
+        "approach": "मैंने पेजों को सेवाओं, मरीज़ की यात्रा और संपर्क के तरीकों के आसपास व्यवस्थित किया। डिज़ाइन शांत रखा ताकि केंद्र की जानकारी और तस्वीरों को जगह मिले।",
+        "build": "काम में साइट की संरचना, रिस्पॉन्सिव बनावट, सामग्री संपादन और SEO की बुनियाद शामिल है। लॉन्च के बाद इंडेक्सिंग देखने के लिए Search Console इस्तेमाल होता है।",
+        "learnings": "CRAPH.fr ने मुझे बाहरी ज़रूरत के साथ काम करना, ठोस सुझावों को शामिल करना और साइट लाइव होने के बाद उसे सुधारना सिखाया।",
+        "brief": [
+          "केंद्र की सेवाएँ बिना अनावश्यक तकनीकी भाषा के बताना।",
+          "व्यावहारिक जानकारी आसानी से मिलने लायक बनाना।",
+          "मोबाइल पर पढ़ने के लिए ढालना।",
+          "पाठ और पेजों की संरचना फिर से लिखना।",
+          "लॉन्च से ही साफ़ SEO बुनियाद रखना।"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "carte-de-commande-moteur",
+    "category": "cours",
+    "name": "Carte de commande de moteur",
+    "year": "2025-2026",
+    "status": "Fiche en préparation",
+    "kind": "Électronique",
+    "headline": "Concevoir une carte capable de piloter un moteur et de protéger l’étage de puissance.",
+    "preview": "Un projet de BUT GEII autour du schéma, du routage et de la mise au point d’une carte de commande.",
+    "intro": "Ce projet de cours porte sur la conception d’une carte de commande pour un moteur à courant continu. Le travail couvre le choix des composants, le schéma, le routage et les premiers tests.",
+    "url": "",
+    "image": "",
+    "imageAlt": "",
+    "stack": [
+      "Altium Designer",
+      "Électronique",
+      "Langage C",
+      "PCB"
+    ],
+    "roles": [
+      "Conception",
+      "Routage",
+      "Test"
+    ],
+    "challenge": "Piloter un moteur sans exposer la commande aux perturbations de l’étage de puissance.",
+    "brief": [
+      "Lire le cahier des charges du moteur.",
+      "Choisir les composants de commande et de protection.",
+      "Dessiner le schéma et router la carte.",
+      "Préparer un premier programme de test."
+    ],
+    "approach": "Le travail part du besoin électrique réel, puis avance par blocs : alimentation, commande, protection et mesure. Chaque choix doit pouvoir se justifier dans le dossier.",
+    "build": "La carte est dessinée sous Altium Designer. Le programme de test reste volontairement simple pour vérifier d’abord les tensions, les signaux de commande et le comportement de l’étage de puissance.",
+    "learnings": "Ce projet me fait travailler la rigueur d’un schéma et la différence entre un montage qui fonctionne sur une plaque et une carte qui doit rester fiable.",
+    "links": [],
+    "forme": "auto",
+    "cadrage": "auto",
+    "ajustement": "auto",
+    "teinte": "auto",
+    "traductions": {
+      "en": {
+        "name": "Motor control board",
+        "status": "Page in preparation",
+        "kind": "Electronics",
+        "headline": "Designing a board that can drive a motor and protect the power stage.",
+        "preview": "An engineering course project covering the schematic, routing and commissioning of a control board.",
+        "intro": "This course project is about designing a control board for a DC motor. The work covers component selection, the schematic, routing and the first tests.",
+        "imageAlt": "",
+        "challenge": "Drive a motor without exposing the control side to disturbances from the power stage.",
+        "approach": "The work starts from the real electrical requirement, then moves block by block: supply, control, protection and measurement. Every choice has to be justified in the report.",
+        "build": "The board is drawn in Altium Designer. The test program stays deliberately simple to check voltages, control signals and the behaviour of the power stage first.",
+        "learnings": "This project is teaching me the rigour of a schematic and the difference between a circuit that works on a breadboard and a board that has to stay reliable.",
+        "brief": [
+          "Read the motor specification.",
+          "Choose the control and protection components.",
+          "Draw the schematic and route the board.",
+          "Prepare a first test program."
+        ]
+      },
+      "hi": {
+        "name": "मोटर कंट्रोल बोर्ड",
+        "status": "फ़ाइल तैयार हो रही है",
+        "kind": "इलेक्ट्रॉनिक्स",
+        "headline": "ऐसा बोर्ड बनाना जो मोटर चला सके और पावर स्टेज की सुरक्षा कर सके।",
+        "preview": "बीयूटी GEII का प्रोजेक्ट: कंट्रोल बोर्ड का सर्किट, रूटिंग और शुरुआती टेस्ट।",
+        "intro": "यह कोर्स प्रोजेक्ट डीसी मोटर के लिए कंट्रोल बोर्ड बनाने पर है। इसमें कंपोनेंट चुनना, सर्किट बनाना, रूटिंग करना और पहले टेस्ट शामिल हैं।",
+        "imageAlt": "",
+        "challenge": "पावर स्टेज के व्यवधानों से कंट्रोल हिस्से को बचाते हुए मोटर चलाना।",
+        "approach": "काम असली बिजली की ज़रूरत से शुरू होता है, फिर हिस्सों में आगे बढ़ता है: सप्लाई, कंट्रोल, सुरक्षा और माप। हर चुनाव को रिपोर्ट में समझाना होता है।",
+        "build": "बोर्ड Altium Designer में बनाया जाता है। टेस्ट प्रोग्राम जानबूझकर सरल रखा गया है ताकि पहले वोल्टेज, कंट्रोल सिग्नल और पावर स्टेज का व्यवहार जाँचा जा सके।",
+        "learnings": "यह प्रोजेक्ट मुझे सर्किट की सफ़ाई और ब्रेडबोर्ड पर चलने वाले सर्किट तथा भरोसेमंद रहने वाले बोर्ड के फ़र्क़ को समझा रहा है।",
+        "brief": [
+          "मोटर की ज़रूरतें पढ़ना।",
+          "कंट्रोल और सुरक्षा के कंपोनेंट चुनना।",
+          "सर्किट बनाना और बोर्ड की रूटिंग करना।",
+          "पहला टेस्ट प्रोग्राम तैयार करना।"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "banc-de-mesure-temperature",
+    "category": "cours",
+    "name": "Banc de mesure pour capteur de température",
+    "year": "2025-2026",
+    "status": "Fiche en préparation",
+    "kind": "Instrumentation",
+    "headline": "Mettre au point une chaîne de mesure simple, lisible et reproductible.",
+    "preview": "Un projet de cours autour du conditionnement du signal, de l’acquisition et de l’affichage d’une température.",
+    "intro": "Le banc doit lire un capteur de température, conditionner le signal puis afficher une valeur compréhensible. Le projet sert aussi à documenter les incertitudes et les limites du montage.",
+    "url": "",
+    "image": "",
+    "imageAlt": "",
+    "stack": [
+      "Langage C",
+      "Électronique",
+      "Instrumentation",
+      "C# (débutant)"
+    ],
+    "roles": [
+      "Montage",
+      "Acquisition",
+      "Documentation"
+    ],
+    "challenge": "Obtenir une mesure stable avec un montage simple, sans masquer les erreurs de lecture.",
+    "brief": [
+      "Étudier la réponse du capteur.",
+      "Mettre au point le conditionnement du signal.",
+      "Acquérir et afficher la mesure.",
+      "Comparer plusieurs points de mesure.",
+      "Noter les limites du montage."
+    ],
+    "approach": "Le projet avance par étapes courtes : vérifier le capteur seul, ajouter le conditionnement, puis regarder ce que l’acquisition produit. Les essais sont notés au fur et à mesure.",
+    "build": "Le montage combine une partie analogique et une lecture numérique. Le programme d’acquisition reste lisible pour pouvoir corriger le traitement sans tout reprendre.",
+    "learnings": "Je retiens surtout la patience nécessaire pour séparer une erreur de câblage d’une erreur de programme.",
+    "links": [],
+    "forme": "auto",
+    "cadrage": "auto",
+    "ajustement": "auto",
+    "teinte": "auto",
+    "traductions": {
+      "en": {
+        "name": "Temperature sensor test bench",
+        "status": "Page in preparation",
+        "kind": "Instrumentation",
+        "headline": "Building a measurement chain that is simple, readable and repeatable.",
+        "preview": "A course project around signal conditioning, acquisition and displaying a temperature.",
+        "intro": "The bench has to read a temperature sensor, condition the signal and display an understandable value. The project also documents the uncertainties and limits of the setup.",
+        "imageAlt": "",
+        "challenge": "Get a stable measurement from a simple setup without hiding reading errors.",
+        "approach": "The project moves in short steps: check the sensor alone, add conditioning, then look at what the acquisition produces. Tests are written down as they happen.",
+        "build": "The setup combines an analogue section with a digital reading. The acquisition program stays readable so the processing can be corrected without starting over.",
+        "learnings": "What stays with me is the patience needed to separate a wiring error from a program error.",
+        "brief": [
+          "Study the sensor response.",
+          "Set up the signal conditioning.",
+          "Acquire and display the measurement.",
+          "Compare several measurement points.",
+          "Note the limits of the setup."
+        ]
+      },
+      "hi": {
+        "name": "तापमान सेंसर का टेस्ट बेंच",
+        "status": "फ़ाइल तैयार हो रही है",
+        "kind": "इंस्ट्रुमेंटेशन",
+        "headline": "सरल, साफ़ और दोहराने लायक माप की श्रृंखला बनाना।",
+        "preview": "सिग्नल कंडीशनिंग, अधिग्रहण और तापमान दिखाने पर एक कोर्स प्रोजेक्ट।",
+        "intro": "बेंच को तापमान सेंसर पढ़ना, सिग्नल तैयार करना और समझ आने वाला मान दिखाना है। प्रोजेक्ट में माप की अनिश्चितताएँ और सेटअप की सीमाएँ भी दर्ज की जाती हैं।",
+        "imageAlt": "",
+        "challenge": "सरल सेटअप से स्थिर माप पाना, बिना पढ़ने की गलतियों को छिपाए।",
+        "approach": "प्रोजेक्ट छोटे चरणों में आगे बढ़ता है: पहले अकेला सेंसर जाँचना, फिर कंडीशनिंग जोड़ना, फिर देखना कि अधिग्रहण क्या देता है। टेस्ट साथ-साथ लिखे जाते हैं।",
+        "build": "सेटअप में एक एनालॉग हिस्सा और डिजिटल रीडिंग है। अधिग्रहण प्रोग्राम साफ़ रखा गया है ताकि प्रोसेसिंग को बिना सब कुछ दोबारा किए सुधारा जा सके।",
+        "learnings": "मुझे सबसे ज़्यादा धैर्य सीखने को मिलता है: वायरिंग की गलती और प्रोग्राम की गलती को अलग पहचानना।",
+        "brief": [
+          "सेंसर की प्रतिक्रिया का अध्ययन करना।",
+          "सिग्नल कंडीशनिंग तैयार करना।",
+          "माप लेना और दिखाना।",
+          "कई माप बिंदुओं की तुलना करना।",
+          "सेटअप की सीमाएँ लिखना।"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "supervision-ligne-de-tri",
+    "category": "cours",
+    "name": "Supervision d’une ligne de tri",
+    "year": "2025-2026",
+    "status": "Fiche en préparation",
+    "kind": "Automatisme",
+    "headline": "Suivre l’état d’une ligne de tri et rendre les défauts faciles à repérer.",
+    "preview": "Un projet de cours autour de la logique d’automatisme, des capteurs et de l’affichage de l’état d’une ligne.",
+    "intro": "La ligne de tri sert de support pour travailler la logique de commande, la lecture des capteurs et la remontée des défauts. L’interface doit rester compréhensible pour quelqu’un qui connaît la machine, pas seulement le programme.",
+    "url": "",
+    "image": "",
+    "imageAlt": "",
+    "stack": [
+      "Automate",
+      "Langage C",
+      "Capteurs",
+      "Supervision"
+    ],
+    "roles": [
+      "Logique",
+      "Capteurs",
+      "Interface"
+    ],
+    "challenge": "Faire apparaître clairement l’état de la ligne et l’origine d’un arrêt.",
+    "brief": [
+      "Décrire les étapes de la ligne.",
+      "Associer les capteurs aux états attendus.",
+      "Écrire la logique de marche et d’arrêt.",
+      "Préparer un écran de supervision lisible.",
+      "Tester les cas de défaut."
+    ],
+    "approach": "Le travail commence par un schéma des étapes et des états. La programmation vient ensuite, avec des tests sur chaque transition avant d’ajouter l’affichage.",
+    "build": "La supervision reprend les états de la ligne et les derniers défauts. L’objectif n’est pas de tout afficher, mais de montrer ce qui aide à décider quoi faire.",
+    "learnings": "Je comprends mieux pourquoi une machine se documente autant : sans les états et les défauts, le programme devient difficile à reprendre.",
+    "links": [],
+    "forme": "auto",
+    "cadrage": "auto",
+    "ajustement": "auto",
+    "teinte": "auto",
+    "traductions": {
+      "en": {
+        "name": "Sorting line monitoring",
+        "status": "Page in preparation",
+        "kind": "Automation",
+        "headline": "Following the state of a sorting line and making faults easy to spot.",
+        "preview": "A course project around automation logic, sensors and displaying the state of a line.",
+        "intro": "The sorting line is a support for working on control logic, sensor reading and fault reporting. The interface has to make sense to someone who knows the machine, not only the program.",
+        "imageAlt": "",
+        "challenge": "Make the state of the line and the origin of a stop clearly visible.",
+        "approach": "The work starts with a diagram of steps and states. Programming comes next, with tests on each transition before adding the display.",
+        "build": "The monitoring view reflects the line states and recent faults. The aim is not to show everything, but to show what helps decide what to do.",
+        "learnings": "I understand better why machines are documented so heavily: without states and faults, the program becomes hard to pick up again.",
+        "brief": [
+          "Describe the steps of the line.",
+          "Match sensors to expected states.",
+          "Write the start and stop logic.",
+          "Prepare a readable monitoring screen.",
+          "Test fault cases."
+        ]
+      },
+      "hi": {
+        "name": "सॉर्टिंग लाइन की निगरानी",
+        "status": "फ़ाइल तैयार हो रही है",
+        "kind": "ऑटोमेशन",
+        "headline": "सॉर्टिंग लाइन की स्थिति देखना और खराबी को आसानी से पहचानना।",
+        "preview": "ऑटोमेशन लॉजिक, सेंसर और लाइन की स्थिति दिखाने पर एक कोर्स प्रोजेक्ट।",
+        "intro": "सॉर्टिंग लाइन कंट्रोल लॉजिक, सेंसर पढ़ने और खराबी बताने पर काम करने का आधार है। इंटरफ़ेस उस व्यक्ति को समझ आना चाहिए जो मशीन जानता है, सिर्फ़ प्रोग्राम नहीं।",
+        "imageAlt": "",
+        "challenge": "लाइन की स्थिति और रुकने का कारण साफ़ दिखाना।",
+        "approach": "काम चरणों और स्थितियों के चित्र से शुरू होता है। फिर प्रोग्रामिंग आती है, हर बदलाव पर टेस्ट के साथ, और अंत में डिस्प्ले जोड़ा जाता है।",
+        "build": "निगरानी स्क्रीन लाइन की स्थितियाँ और हाल की खराबियाँ दिखाती है। मकसद सब कुछ दिखाना नहीं, बल्कि वह दिखाना है जो फ़ैसला लेने में मदद करे।",
+        "learnings": "मैं बेहतर समझता हूँ कि मशीनों का दस्तावेज़ इतना ज़रूरी क्यों है: स्थितियों और खराबियों के बिना प्रोग्राम दोबारा संभालना मुश्किल हो जाता है।",
+        "brief": [
+          "लाइन के चरणों का वर्णन करना।",
+          "सेंसर को अपेक्षित स्थितियों से जोड़ना।",
+          "चालू और बंद का लॉजिक लिखना।",
+          "पढ़ने में आसान निगरानी स्क्रीन बनाना।",
+          "खराबी के मामलों को जाँचना।"
+        ]
+      }
+    }
   }
 ]

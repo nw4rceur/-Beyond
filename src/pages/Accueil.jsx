@@ -1,21 +1,29 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+import ImageCadre from '../components/ImageCadre';
 import Seo from '../components/MetadonneesSeo';
+import Revele from '../components/Revele';
 import VisuelProjet from '../components/VisuelProjet';
-import { useProjects } from '../data/projectStore';
-import { profile, skillGroups, status } from '../data/contenu-site';
+import { localiserProjet, useProjects } from '../data/projectStore';
+import { profile, socialLinks } from '../data/contenu-site';
+import { useLangue } from '../providers/LangueProvider';
+import { useSite } from '../providers/SiteProvider';
 
-function ProjetVedette({ project, inverse = false }) {
+function ProjetVedette({ project, inverse = false, t }) {
   return (
     <article className={`projet-vedette${inverse ? ' projet-vedette--inverse' : ''}`}>
-      <Link className="projet-vedette-image" to={`/projets/${project.slug}`} aria-label={`Voir le projet ${project.name}`}>
+      <Link
+        className="projet-vedette-image"
+        to={`/projets/${project.slug}`}
+        aria-label={`${t.actions.lireProjet} : ${project.name}`}
+      >
         <VisuelProjet project={project} />
       </Link>
 
       <div className="projet-vedette-texte">
         <p className="projet-meta">
-          {project.kind} / {project.year} / {project.status}
+          {project.kind} · {project.year} · {project.status}
         </p>
         <h3>
           <Link to={`/projets/${project.slug}`}>{project.name}</Link>
@@ -24,136 +32,221 @@ function ProjetVedette({ project, inverse = false }) {
         {project.stack.length > 0 && (
           <p className="projet-outils">{project.stack.join(', ')}</p>
         )}
-        <Link className="lien-texte" to={`/projets/${project.slug}`}>Lire le projet</Link>
+        <Link className="lien-texte" to={`/projets/${project.slug}`}>{t.actions.lireProjet}</Link>
       </div>
     </article>
   );
 }
 
-function SectionProjets({ projects }) {
-  const vedettes = projects.filter((project) => project.category === 'personnel').slice(0, 2);
+function SectionProjets({ projects, t }) {
+  const vedettes = projects.filter((project) => project.category === 'personnel').slice(0, 3);
 
   return (
-    <section className="section section-projets">
+    <Revele as="section" zone="projets" className="section section-projets" id="projets">
       <div className="conteneur">
         <div className="entete-section">
-          <h2>Projets</h2>
-          <p>
-            Des projets nés d’un besoin concret, en dehors des cours. Aracore vient d’une laverie étudiante,
-            CRAPH.fr d’une demande institutionnelle.
-          </p>
+          <h2>{t.home.projetsTitre}</h2>
+          <p>{t.home.projetsIntro}</p>
         </div>
 
         {vedettes.length > 0 ? (
           <div className="projets-vedettes">
             {vedettes.map((project, index) => (
-              <ProjetVedette key={project.slug} project={project} inverse={index % 2 === 1} />
+              <ProjetVedette key={project.slug} project={project} inverse={index % 2 === 1} t={t} />
             ))}
           </div>
         ) : (
-          <p className="texte-doux">Les projets sont en préparation.</p>
+          <p className="texte-doux">{t.projetsPage.vide}</p>
         )}
 
-        <Link className="lien-discret" to="/projets">Tous les projets</Link>
+        <Link className="lien-discret" to="/projets">{t.home.projetsLien}</Link>
       </div>
-    </section>
+    </Revele>
   );
 }
 
-function SectionEnCours() {
-  return (
-    <section className="section section-en-cours">
-      <div className="conteneur en-cours-grille">
-        <h2>En cours</h2>
-        <div>
-          <p>
-            Les projets académiques sont en préparation. Cette rubrique sera complétée quand ils seront assez avancés pour être présentés.
-          </p>
-          <Link className="lien-texte" to="/projets">Voir la page Projets</Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SectionCompetences() {
-  const selection = skillGroups.filter((group) =>
-    ['web', 'applications', 'electronique', 'interface'].includes(group.id)
-  );
+function SectionCours({ projects, t }) {
+  const cours = projects.filter((project) => project.category === 'cours');
 
   return (
-    <section className="section section-competences">
+    <Revele as="section" zone="cours" className="section section-cours" id="cours">
       <div className="conteneur">
         <div className="entete-section">
-          <h2>Compétences</h2>
-          <p>
-            Les outils que j’utilise le plus souvent dans mes projets et ceux que je travaille en BUT GEII.
-          </p>
+          <h2>{t.home.coursTitre}</h2>
+          <p>{t.home.coursIntro}</p>
+        </div>
+
+        {cours.length > 0 ? (
+          <ul className="cours-liste">
+            {cours.map((project) => (
+              <li key={project.slug}>
+                <Link to={`/projets/${project.slug}`} className="cours-ligne">
+                  <span className="cours-nom">{project.name}</span>
+                  <span className="cours-detail">{project.kind} · {project.year}</span>
+                  <span className="cours-statut">{project.status}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="texte-doux">{t.projetsPage.vide}</p>
+        )}
+
+        <Link className="lien-discret" to="/projets">{t.home.coursLien}</Link>
+      </div>
+    </Revele>
+  );
+}
+
+function SectionCompetences({ t }) {
+  const groupes = ['web', 'applications', 'electronique', 'interface']
+    .map((id) => ({ id, ...t.competencesPage.groupes[id] }))
+    .filter((groupe) => groupe.titre);
+
+  return (
+    <Revele as="section" zone="competences" className="section section-competences" id="competences">
+      <div className="conteneur">
+        <div className="entete-section">
+          <h2>{t.home.competencesTitre}</h2>
+          <p>{t.home.competencesIntro}</p>
         </div>
 
         <div className="competences-grille">
-          {selection.map((group) => (
-            <div className="competence-item" key={group.id}>
-              <h3>{group.title}</h3>
-              <p>{group.description}</p>
-              <p className="competence-outils">{group.tools.join(', ')}</p>
-            </div>
+          {groupes.map((groupe) => (
+            <article className="competence-item" key={groupe.id}>
+              <h3>{groupe.titre}</h3>
+              <p>{groupe.description}</p>
+              <p className="competence-outils">{groupe.outils.join(', ')}</p>
+            </article>
           ))}
         </div>
 
-        <Link className="lien-discret" to="/expertise">Voir toutes les compétences</Link>
+        <Link className="lien-discret" to="/expertise">{t.home.competencesLien}</Link>
       </div>
-    </section>
+    </Revele>
   );
 }
 
-function SectionParcours() {
+function SectionParcours({ t }) {
   return (
-    <section className="section section-parcours">
+    <Revele as="section" zone="parcours" className="section section-parcours" id="parcours">
       <div className="conteneur parcours-grille">
-        <div className="parcours-texte">
-          <h2>En dehors du code</h2>
-          <p>
-            Je suis élève en BUT GEII à Poitiers. Je boxe à temps partiel et je suis étudiant entrepreneur (SNEE) avec Aracore.
-            Je participe aussi à la refonte du site du CRAPH, un centre de réadaptation et d’appareillage à Libreville.
-          </p>
-          <Link className="lien-texte" to="/a-propos">Lire mon parcours</Link>
+        <div className="parcours-image">
+          <ImageCadre
+            src="/images/boxe-wide.jpg"
+            alt={t.home.parcoursLegende}
+            cadrage="libre"
+            legende={t.home.parcoursLegende}
+          />
         </div>
 
-        <figure className="parcours-photo">
-          <img
-            src="/images/boxe-wide.jpg"
-            alt="Session de boxe à l’université de Poitiers"
-            loading="lazy"
-          />
-          <figcaption>Nuit de la boxe universitaire, Poitiers.</figcaption>
-        </figure>
+        <div className="parcours-texte">
+          <h2>{t.home.parcoursTitre}</h2>
+          <p>{t.home.parcoursTexte}</p>
+          <Link className="lien-texte" to="/a-propos">{t.home.parcoursLien}</Link>
+        </div>
       </div>
-    </section>
+    </Revele>
   );
 }
 
-function SectionContact() {
+function SectionContact({ t }) {
   return (
-    <section className="section section-contact-accueil">
+    <Revele as="section" zone="contact" className="section section-contact-accueil" id="contact">
       <div className="conteneur contact-accueil">
         <div>
-          <h2>Vous avez un projet ou une question ?</h2>
-          <p>Écrivez-moi directement. Je réponds dès que possible, souvent en fin de journée.</p>
+          <h2>{t.home.contactTitre}</h2>
+          <p>{t.home.contactTexte}</p>
         </div>
         <a className="lien-contact" href={`mailto:${profile.email}`}>{profile.email}</a>
       </div>
-    </section>
+    </Revele>
   );
 }
 
+function TitreSurligne({ texte }) {
+  if (!texte) return null;
+
+  return (
+    <>
+      {texte.split(/(\*[^*]+\*)/g).map((morceau, index) => {
+        if (morceau.startsWith('*') && morceau.endsWith('*')) {
+          return <span className="surligne" key={index}>{morceau.slice(1, -1)}</span>;
+        }
+
+        return <React.Fragment key={index}>{morceau}</React.Fragment>;
+      })}
+    </>
+  );
+}
+
+function Hero({ t, layout }) {
+  return (
+    <>
+      <Revele as="section" zone="hero" className={`hero hero--${layout}`}>
+        <div className="conteneur hero-interieur">
+          <div className="hero-texte">
+            <p className="hero-nom">
+              <span className="hero-etiquette">{t.home.portfolioLabel}</span>
+              <span className="hero-nom-texte">{t.home.nom}</span>
+            </p>
+            <h1 className="hero-titre"><TitreSurligne texte={t.home.titre} /></h1>
+            <p className="hero-intro">{t.home.intro}</p>
+
+            <div className="hero-actions">
+              <Link className="bouton" to="/projets">{t.actions.voirProjets}</Link>
+              <Link className="bouton bouton--secondaire" to="/contact">{t.actions.meContacter}</Link>
+            </div>
+          </div>
+
+          <aside className="hero-fiche" aria-label={t.home.ficheTitre}>
+            <div className="hero-fiche-entete">
+              <span>{t.home.ficheTitre}</span>
+              <span className="hero-fiche-annee">{new Date().getFullYear()}</span>
+            </div>
+
+            <ul className="hero-fiche-liste">
+              {t.home.statuts.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+
+            <div className="hero-fiche-pied">
+              <span>{t.home.notePhoto}</span>
+              <Link to="/contact">{t.actions.meContacter}</Link>
+            </div>
+          </aside>
+        </div>
+      </Revele>
+
+      <div className="hero-bandeau" aria-hidden="true">
+        <div className="conteneur hero-bandeau-interieur">
+          {t.home.bandeau.map((item) => <span key={item}>{item}</span>)}
+        </div>
+      </div>
+    </>
+  );
+}
+
+const SECTIONS = {
+  hero: Hero,
+  projets: SectionProjets,
+  cours: SectionCours,
+  competences: SectionCompetences,
+  parcours: SectionParcours,
+  contact: SectionContact,
+};
+
 export default function Accueil() {
   const projects = useProjects();
+  const { langue, t } = useLangue();
+  const { apparence } = useSite();
+  const projetsLocalises = projects.map((project) => localiserProjet(project, langue));
+  const sections = apparence.sectionsAccueil.filter((section) => section.visible);
 
   return (
     <>
       <Seo
-        description="Portfolio de Huriel Nguimbi, élève en BUT GEII à Poitiers. Aracore, CRAPH.fr et compétences en développement, électronique et design PCB."
+        title={t.home.portfolioLabel}
+        description={t.meta.descriptionDefaut}
         schemas={[
           {
             '@context': 'https://schema.org',
@@ -161,48 +254,22 @@ export default function Accueil() {
             name: profile.name,
             url: 'https://beyond31.online',
             image: `https://beyond31.online${profile.photo}`,
-            jobTitle: 'Élève en BUT Génie électrique et informatique industrielle',
-            sameAs: [
-              'https://www.linkedin.com/in/huriel-nguimbi-nguimbi-658a65312',
-              'https://github.com/nw4rceur',
-              'https://instagram.com/beyond_31_',
-            ],
+            jobTitle: t.meta.role,
+            sameAs: socialLinks.map((link) => link.href),
           },
         ]}
       />
 
-      <section className="hero">
-        <div className="conteneur hero-grille">
-          <div className="hero-texte">
-            <p className="hero-nom">{profile.name}</p>
-            <h1>Je construis des outils pour des problèmes du quotidien.</h1>
-            <p className="hero-intro">
-              Élève en BUT GEII à Poitiers, je conçois des applications et des sites à côté de mes cours.
-              Aracore est né dans ma laverie étudiante. CRAPH.fr m’a fait travailler avec un centre de réadaptation à Libreville.
-            </p>
-            <div className="hero-actions">
-              <Link className="bouton" to="/projets">Voir les projets</Link>
-              <Link className="bouton bouton--secondaire" to="/contact">Me contacter</Link>
-            </div>
-            <ul className="hero-statuts">
-              {status.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
+      {sections.map((section) => {
+        const Composant = SECTIONS[section.id];
+        if (!Composant) return null;
 
-          <figure className="hero-portrait">
-            <div className="hero-portrait-cadre">
-              <img src={profile.photo} alt={profile.photoAlt} />
-            </div>
-            <figcaption>{profile.city}. Disponible pour échanger.</figcaption>
-          </figure>
-        </div>
-      </section>
+        if (section.id === 'hero') {
+          return <Composant key={section.id} t={t} layout={apparence.layout.accueil} />;
+        }
 
-      <SectionProjets projects={projects} />
-      <SectionEnCours />
-      <SectionCompetences />
-      <SectionParcours />
-      <SectionContact />
+        return <Composant key={section.id} t={t} projects={projetsLocalises} />;
+      })}
     </>
   );
 }

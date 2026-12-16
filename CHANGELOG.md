@@ -1,5 +1,34 @@
 # Historique des versions
 
+## 9.1 — Bleu nuit, jaune signal et ouverture sans portrait
+
+- Nouvelle palette bleu nuit et jaune signal, avec les accents azur, corail, sauge et lilas dans l’Atelier.
+- Ouverture repensée : grande typographie surlignée, fiche technique à la place du portrait et bandeau de repères.
+- « Mon portfolio » ajouté comme repère visible, titre de page et description ; introduction réécrite à la première personne et carte « En ce moment ».
+- Le portrait n’apparaît plus que dans À propos ; l’accueil ne l’utilise plus.
+- La boxe est présentée comme une activité appréciée, sans statut de boxeur à temps partiel.
+- Images arrondies, ombres douces, anneau jaune au survol, sections rythmées et bloc contact jaune.
+- En-tête avec monogramme HN, menu mobile plein écran et liens de contact.
+- Photo Aracore recolorée en bleu nuit pour suivre la palette.
+- Mise en page mobile revue : hauteur d’en-tête, titres, fiche, bandeau et pied de page.
+
+## 9.0 — Portfolio trilingue et Atelier d’apparence
+
+- Nouvelle ouverture sombre et typographique à l’accueil, avec portrait et repères de parcours.
+- Site disponible en français, en anglais et en hindi, avec sélecteur visible et adresses `?lang=`.
+- Ajout d’un thème clair à côté du thème sombre, avec cinq couleurs d’accent et deux densités.
+- Trois agencements d’accueil, trois agencements de liste de projets et deux en-têtes.
+- Réglages d’images : forme, cadrage, ajustement et teinte, au niveau global ou par projet.
+- Animations au défilement par zone, intensité réglable, désactivation possible et respect du réglage système.
+- Ordre et visibilité des sections de l’accueil modifiables depuis l’Atelier.
+- Projets de cours ajoutés : carte de commande de moteur, banc de mesure pour capteur de température et supervision d’une ligne de tri.
+- Catégorie « En cours » remplacée par « Projets de cours ».
+- Atelier étendu : édition des fiches en trois langues, apparence complète, export et import unifié.
+- La publication GitHub envoie désormais `src/data/projects.json` et `src/data/site-config.json`.
+- L’identité publique utilise le nom complet « Huriel Nguimbi Nguimbi » ; « Beyond31 » ne reste qu’en signature du pied de page.
+- Le pied de page ouvre sur « Voici mon labo ! ».
+- Polices Schibsted Grotesk et Noto Sans Devanagari, métadonnées, plan du site et documentation mis à jour.
+
 ## 8.0 — Refonte éditoriale et atelier
 
 - Refonte complète du design public : palette lavande et indigo, typographie Schibsted Grotesk, mises en page éditoriales sans cartes ni animations au défilement.

@@ -1,45 +1,53 @@
 import React from 'react';
 
 import Seo from '../components/MetadonneesSeo';
+import Revele from '../components/Revele';
 import { profile, socialLinks } from '../data/contenu-site';
+import { useLangue } from '../providers/LangueProvider';
 
 export default function Contact() {
+  const { t } = useLangue();
+
   return (
     <>
       <Seo
-        title="Contact"
+        title={t.contactPage.seoTitre}
         path="/contact"
-        description="Contacter Huriel Nguimbi pour parler d’un projet, d’une collaboration ou d’une question autour du web, des applications et de l’électronique."
+        description={t.contactPage.seoDescription}
       />
 
-      <section className="contact-page">
+      <Revele as="section" zone="entetes" className="contact-page">
         <div className="conteneur contact-grille">
           <div className="contact-texte">
-            <h1>Me contacter</h1>
-            <p>
-              Pour parler d’un projet, d’une collaboration ou d’une question.
-              Écrivez-moi directement, je réponds dès que possible.
-            </p>
+            <h1>{t.contactPage.titre}</h1>
+            <p>{t.contactPage.intro}</p>
+            <p className="contact-note">{t.contactPage.note}</p>
           </div>
 
           <div className="contact-coordonnees">
-            <a className="contact-principal" href={`mailto:${profile.email}`}>{profile.email}</a>
-
-            <div className="contact-liens">
-              <a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a>
-              {socialLinks.map((link) => (
-                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                  {link.label}
-                </a>
-              ))}
+            <div className="contact-bloc">
+              <h2>{t.contactPage.emailTitre}</h2>
+              <a className="contact-principal" href={`mailto:${profile.email}`}>{profile.email}</a>
             </div>
 
-            <p className="contact-note">
-              Je lis mes messages plusieurs fois par semaine. Pour une demande urgente, le téléphone reste le plus direct.
-            </p>
+            <div className="contact-bloc">
+              <h2>{t.contactPage.telephoneTitre}</h2>
+              <a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a>
+            </div>
+
+            <div className="contact-bloc">
+              <h2>{t.contactPage.reseauxTitre}</h2>
+              <div className="contact-liens">
+                {socialLinks.map((link) => (
+                  <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </Revele>
     </>
   );
 }

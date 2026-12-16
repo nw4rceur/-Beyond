@@ -1,8 +1,8 @@
 {
   "name": "beyond31",
-  "version": "8.0.0",
+  "version": "9.1.0",
   "private": true,
-  "description": "Portfolio de Huriel Nguimbi : projets, compétences et parcours.",
+  "description": "Portfolio trilingue de Huriel Nguimbi Nguimbi : projets, compétences et parcours.",
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
