@@ -3,7 +3,7 @@ const fr = {
     siteName: 'Huriel Nguimbi Nguimbi',
     titreDefaut: 'Huriel Nguimbi Nguimbi',
     descriptionDefaut:
-      'Mon portfolio : Huriel Nguimbi Nguimbi, élève en BUT GEII à Poitiers. Aracore, CRAPH.fr et projets de cours autour du web, des applications et de l’électronique.',
+      'Le portfolio de Huriel Nguimbi Nguimbi, étudiant en BUT GEII à Poitiers.',
     role: 'Élève en BUT GEII à Poitiers',
     locale: 'fr_FR',
   },
@@ -42,33 +42,31 @@ const fr = {
   home: {
     nom: 'Huriel Nguimbi Nguimbi',
     portfolioLabel: 'Mon portfolio',
-    titre: 'Je fabrique des outils pour des problèmes *qui existent* autour de moi.',
+    titre: 'Je construis des projets web et électroniques.',
     intro:
-      'Je m’appelle Huriel. J’étudie le génie électrique et l’informatique industrielle à Poitiers, et j’aime construire des applications et des sites à côté des cours. Aracore est né dans ma laverie étudiante. CRAPH.fr m’a fait travailler avec un centre de réadaptation à Libreville.',
+      'Je suis Huriel, étudiant en BUT GEII à Poitiers. J’aime apprendre en construisant et découvrir de nouvelles idées.',
     notePhoto: 'Poitiers. Disponible pour échanger.',
     photoLegende: 'Nuit de la boxe universitaire, Poitiers.',
     ficheTitre: 'En ce moment',
-    bandeau: ['GEII', 'Poitiers', 'Web', 'Applications', 'Électronique', 'Aracore', 'CRAPH.fr'],
+    bandeau: ['GEII', 'Poitiers', 'Web', 'Applications', 'Électronique'],
     statuts: [
       'BUT GEII, IUT de Poitiers',
       'Boxe, une activité que j’aime',
-      'Étudiant entrepreneur (SNEE) avec Aracore',
+      'Étudiant en BUT GEII',
     ],
-    projetsTitre: 'Projets',
-    projetsIntro:
-      'Deux projets partis de demandes réelles, menés en dehors des cours. L’un pour une laverie étudiante, l’autre pour un centre de réadaptation à Libreville.',
-    projetsLien: 'Tous les projets',
-    coursTitre: 'Projets de cours',
-    coursIntro:
-      'Les projets du BUT GEII, avec des titres déjà en place. Les fiches seront complétées au fil du semestre, quand le travail sera assez avancé pour être montré.',
-    coursLien: 'Voir les projets de cours',
+    projetsTitre: 'Projets universitaires en cours',
+    projetsIntro: '',
+    projetsLien: '',
+    coursTitre: 'Projets universitaires en cours',
+    coursIntro: '',
+    coursLien: '',
     competencesTitre: 'Compétences',
     competencesIntro:
       'Les outils que j’utilise souvent, et ceux que je travaille en BUT GEII. Je préfère montrer ce que je sais en faire plutôt qu’une liste de logos.',
     competencesLien: 'Voir toutes les compétences',
     parcoursTitre: 'En dehors du code',
     parcoursTexte:
-      'Je suis élève en BUT GEII à Poitiers. Je boxe à côté des cours et je suis étudiant entrepreneur (SNEE) avec Aracore. Je participe aussi à la refonte du site du CRAPH, un centre de réadaptation et d’appareillage à Libreville.',
+      'J’étudie le génie électrique et l’informatique industrielle à Poitiers. En dehors des cours, j’aime aussi la boxe.',
     parcoursLien: 'Lire mon parcours',
     parcoursLegende: 'Nuit de la boxe universitaire, Poitiers.',
     contactTitre: 'Un projet, une question ?',
@@ -76,21 +74,18 @@ const fr = {
       'Écrivez-moi directement. Je réponds dès que possible, souvent en fin de journée.',
   },
   projetsPage: {
-    titre: 'Projets',
-    intro:
-      'Des projets menés en dehors des cours, et un carnet de projets de BUT encore en préparation. Aracore est une application pour les résidences étudiantes. CRAPH.fr est le site d’un centre de réadaptation et d’appareillage à Libreville.',
-    seoTitre: 'Projets',
-    seoDescription:
-      'Aracore, CRAPH.fr et projets de cours : les projets de Huriel Nguimbi Nguimbi autour du produit, du web et de l’électronique.',
+    titre: 'Projets universitaires en cours',
+    intro: '',
+    seoTitre: 'Projets universitaires en cours',
+    seoDescription: 'Les projets universitaires en cours de Huriel Nguimbi Nguimbi.',
     tous: 'Tous',
     personnels: 'Personnels',
     cours: 'De cours',
-    titrePersonnels: 'Projets personnels',
+    titrePersonnels: 'Projets universitaires en cours',
     introPersonnels:
       'Des projets partis de besoins concrets, construits à côté des études.',
-    titreCours: 'Projets de cours',
-    introCours:
-      'Les projets du BUT GEII, avec des titres déjà en place. Les contenus seront complétés au fil du semestre.',
+    titreCours: 'Projets universitaires en cours',
+    introCours: '',
     vide: 'Les projets sont en préparation.',
     aucunFiltre: 'Aucun projet dans cette catégorie pour le moment.',
   },
@@ -160,11 +155,11 @@ const fr = {
     titre: 'À propos',
     seoTitre: 'À propos',
     seoDescription:
-      'Parcours de Huriel Nguimbi Nguimbi : élève en BUT GEII à Poitiers, la boxe à côté des cours et étudiant entrepreneur (SNEE) avec Aracore.',
+      'Huriel Nguimbi Nguimbi, étudiant en BUT Génie électrique et informatique industrielle à Poitiers. La boxe est une activité qu’il apprécie.',
     intro1:
-      'Élève en BUT Génie électrique et informatique industrielle à Poitiers. Je construis des projets numériques à côté de mes études, je boxe à côté des cours et je développe Aracore avec le statut national étudiant-entrepreneur.',
+      'Je suis étudiant en BUT Génie électrique et informatique industrielle à Poitiers. En dehors des cours, la boxe est une activité que j’aime.',
     intro2:
-      'J’aime les projets qui partent d’un besoin concret : une laverie étudiante, un centre de réadaptation qui doit mieux présenter ses services, une carte électronique à concevoir. C’est dans ces situations que j’apprends le plus.',
+      'J’aime apprendre, progresser et découvrir de nouvelles façons de faire.',
     photoLegende: 'Portrait à Poitiers.',
     parcoursTitre: 'Mon parcours',
     boxeTitre: 'La boxe',
@@ -173,26 +168,18 @@ const fr = {
     boxeP2:
       'J’ai participé à la Nuit de la boxe universitaire 2025-2026 à Poitiers et terminé à la deuxième place.',
     boxeLegende: 'Nuit de la boxe universitaire, Poitiers.',
+    boxeGalerieTitre: 'Quelques photos',
+    boxeGalerieAlt: 'Photo d’une session de boxe universitaire à Poitiers.',
     contactLien: 'Me contacter',
-    voirCraph: 'Voir le projet CRAPH.fr',
     lignes: {
       formation: {
         label: 'Formation',
-        texte: 'Élève en BUT Génie électrique et informatique industrielle à l’IUT de Poitiers.',
-      },
-      entrepreneuriat: {
-        label: 'Entrepreneuriat',
-        texte: 'Statut national étudiant-entrepreneur (SNEE) obtenu avec Aracore.',
+        texte: 'Étudiant en BUT Génie électrique et informatique industrielle à l’IUT de Poitiers.',
       },
       sport: {
         label: 'Sport',
         texte:
           'La boxe, une activité que j’aime. J’ai participé à la Nuit de la boxe universitaire 2025-2026 et terminé à la deuxième place.',
-      },
-      engagement: {
-        label: 'Engagement',
-        texte:
-          'Engagement au CRAPH, où j’ai travaillé sur la refonte du site et la présence en ligne du centre.',
       },
     },
   },

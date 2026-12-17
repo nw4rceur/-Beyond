@@ -3,7 +3,7 @@ const en = {
     siteName: 'Huriel Nguimbi Nguimbi',
     titreDefaut: 'Huriel Nguimbi Nguimbi',
     descriptionDefaut:
-      'My portfolio: Huriel Nguimbi Nguimbi, Electrical Engineering and Industrial Computing student in Poitiers. Aracore, CRAPH.fr and course projects across the web, apps and electronics.',
+      'The portfolio of Huriel Nguimbi Nguimbi, an Electrical Engineering and Industrial Computing student in Poitiers.',
     role: 'Electrical Engineering student in Poitiers',
     locale: 'en_GB',
   },
@@ -42,33 +42,31 @@ const en = {
   home: {
     nom: 'Huriel Nguimbi Nguimbi',
     portfolioLabel: 'My portfolio',
-    titre: 'I build tools for problems *that exist* around me.',
+    titre: 'I build web and electronics projects.',
     intro:
-      'I’m Huriel. I study Electrical Engineering and Industrial Computing in Poitiers, and I like building apps and websites alongside my courses. Aracore started in my student laundry room. CRAPH.fr took me to a rehabilitation centre in Libreville.',
+      'I’m Huriel, an Electrical Engineering and Industrial Computing student in Poitiers. I enjoy learning by building and exploring new ideas.',
     notePhoto: 'Poitiers. Open to a conversation.',
     photoLegende: 'University boxing night, Poitiers.',
     ficheTitre: 'Right now',
-    bandeau: ['Engineering', 'Poitiers', 'Web', 'Apps', 'Electronics', 'Aracore', 'CRAPH.fr'],
+    bandeau: ['Engineering', 'Poitiers', 'Web', 'Apps', 'Electronics'],
     statuts: [
       'Electrical Engineering, IUT de Poitiers',
       'Boxing, because I enjoy it',
-      'Student entrepreneur (SNEE) with Aracore',
+      'Electrical Engineering student',
     ],
-    projetsTitre: 'Projects',
-    projetsIntro:
-      'Two projects that started with real requests, built outside class. One for a student laundry room, the other for a rehabilitation centre in Libreville.',
+    projetsTitre: 'University projects in progress',
+    projetsIntro: '',
     projetsLien: 'All projects',
-    coursTitre: 'Course projects',
-    coursIntro:
-      'Projects from my engineering degree, with the titles already in place. The pages will be filled in during the semester, once the work is ready to show.',
-    coursLien: 'See the course projects',
+    coursTitre: 'University projects in progress',
+    coursIntro: '',
+    coursLien: '',
     competencesTitre: 'Skills',
     competencesIntro:
       'The tools I use often, and the ones I am working with in my degree. I would rather show what I can do than list a wall of logos.',
     competencesLien: 'See all skills',
     parcoursTitre: 'Outside the code',
     parcoursTexte:
-      'I study Electrical Engineering and Industrial Computing in Poitiers. I box outside class and I am a student entrepreneur (SNEE) with Aracore. I am also helping redesign the website of CRAPH, a rehabilitation and prosthetics centre in Libreville.',
+      'I study Electrical Engineering and Industrial Computing in Poitiers. Outside class, I also enjoy boxing.',
     parcoursLien: 'Read my story',
     parcoursLegende: 'University boxing night, Poitiers.',
     contactTitre: 'A project, a question?',
@@ -76,20 +74,17 @@ const en = {
       'Write to me directly. I answer as soon as I can, usually at the end of the day.',
   },
   projetsPage: {
-    titre: 'Projects',
-    intro:
-      'Projects built outside class, plus a notebook of engineering course projects still in progress. Aracore is an app for student residences. CRAPH.fr is the website of a rehabilitation and prosthetics centre in Libreville.',
-    seoTitre: 'Projects',
-    seoDescription:
-      'Aracore, CRAPH.fr and course projects: the work of Huriel Nguimbi Nguimbi across product, the web and electronics.',
+    titre: 'University projects in progress',
+    intro: '',
+    seoTitre: 'University projects in progress',
+    seoDescription: 'University projects in progress by Huriel Nguimbi Nguimbi.',
     tous: 'All',
     personnels: 'Personal',
     cours: 'Coursework',
-    titrePersonnels: 'Personal projects',
+    titrePersonnels: 'University projects in progress',
     introPersonnels: 'Projects that started with concrete needs, built alongside my studies.',
-    titreCours: 'Course projects',
-    introCours:
-      'Projects from my engineering degree, with the titles already in place. The content will be added during the semester.',
+    titreCours: 'University projects in progress',
+    introCours: '',
     vide: 'The projects are being prepared.',
     aucunFiltre: 'No project in this category for now.',
   },
@@ -159,11 +154,11 @@ const en = {
     titre: 'About',
     seoTitre: 'About',
     seoDescription:
-      'The path of Huriel Nguimbi Nguimbi: Electrical Engineering student in Poitiers, boxing outside class and student entrepreneur (SNEE) with Aracore.',
+      'Huriel Nguimbi Nguimbi, an Electrical Engineering and Industrial Computing student in Poitiers. He enjoys boxing.',
     intro1:
-      'I study Electrical Engineering and Industrial Computing in Poitiers. I build digital projects alongside my studies, box outside class and develop Aracore under the national student entrepreneur status.',
+      'I study Electrical Engineering and Industrial Computing in Poitiers. Outside class, I enjoy boxing.',
     intro2:
-      'I like projects that start with a concrete need: a student laundry room, a rehabilitation centre that needs to present its services better, a circuit board to design. Those are the situations where I learn the most.',
+      'I enjoy learning, improving and discovering new ways to do things.',
     photoLegende: 'Portrait in Poitiers.',
     parcoursTitre: 'My path',
     boxeTitre: 'Boxing',
@@ -172,26 +167,18 @@ const en = {
     boxeP2:
       'I took part in the 2025-2026 university boxing night in Poitiers and finished second.',
     boxeLegende: 'University boxing night, Poitiers.',
+    boxeGalerieTitre: 'A few photos',
+    boxeGalerieAlt: 'Photo from a university boxing session in Poitiers.',
     contactLien: 'Get in touch',
-    voirCraph: 'See the CRAPH.fr project',
     lignes: {
       formation: {
         label: 'Education',
         texte: 'Electrical Engineering and Industrial Computing student at the IUT de Poitiers.',
       },
-      entrepreneuriat: {
-        label: 'Entrepreneurship',
-        texte: 'National student entrepreneur status (SNEE) obtained with Aracore.',
-      },
       sport: {
         label: 'Sport',
         texte:
           'Boxing, because I enjoy it. I took part in the 2025-2026 university boxing night and finished second.',
-      },
-      engagement: {
-        label: 'Commitment',
-        texte:
-          'Work with CRAPH on the redesign of its website and its online presence.',
       },
     },
   },

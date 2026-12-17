@@ -1,8 +1,8 @@
 {
   "version": 1,
   "theme": {
-    "defaut": "sombre",
-    "accent": "jaune"
+    "defaut": "clair",
+    "accent": "bleu"
   },
   "layout": {
     "accueil": "editorial",
@@ -21,7 +21,6 @@
     "zones": {
       "hero": "montee",
       "projets": "montee",
-      "cours": "fondu",
       "competences": "montee",
       "parcours": "rideau",
       "contact": "montee",
@@ -34,7 +33,6 @@
   "sectionsAccueil": [
     { "id": "hero", "visible": true },
     { "id": "projets", "visible": true },
-    { "id": "cours", "visible": true },
     { "id": "competences", "visible": true },
     { "id": "parcours", "visible": true },
     { "id": "contact", "visible": true }

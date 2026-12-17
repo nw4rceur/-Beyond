@@ -5,24 +5,6 @@ import { useLangue } from '../providers/LangueProvider';
 import { useSite } from '../providers/SiteProvider';
 import { navigation, profile, socialLinks } from '../data/contenu-site';
 
-function Marque() {
-  const { t } = useLangue();
-
-  return (
-    <Link
-      className="marque"
-      to="/"
-      aria-label={`${profile.name}, ${t.actions.retourAccueil}`}
-    >
-      <span className="marque-sceau" aria-hidden="true">HN</span>
-      <span className="marque-texte">
-        <span className="marque-nom">Huriel</span>
-        <span className="marque-nom">Nguimbi Nguimbi</span>
-      </span>
-    </Link>
-  );
-}
-
 function NavigationPrincipale() {
   const { t } = useLangue();
 
@@ -197,7 +179,6 @@ export default function MiseEnPage({ children }) {
 
       <header className={`entete entete--${apparence.layout.entete}`}>
         <div className="entete-interieur">
-          <Marque />
           <NavigationPrincipale />
           <div className="entete-outils">
             <SelecteurLangue />

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import bundledProjects from './projects.json';
 
-const STORAGE_KEY = 'beyond31.projects.v1';
+const STORAGE_KEY = 'beyond31.projects.v2';
 
 const TEXT_FIELDS = [
   'name',

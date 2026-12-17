@@ -49,7 +49,6 @@ export default function APropos() {
             <p>{t.aproposPage.intro2}</p>
             <div className="apropos-actions">
               <Link className="bouton" to="/contact">{t.aproposPage.contactLien}</Link>
-              <Link className="lien-texte" to="/projets/craph">{t.aproposPage.voirCraph}</Link>
             </div>
           </div>
         </div>
@@ -84,6 +83,32 @@ export default function APropos() {
             <h2>{t.aproposPage.boxeTitre}</h2>
             <p>{t.aproposPage.boxeP1}</p>
             <p>{t.aproposPage.boxeP2}</p>
+          </div>
+        </div>
+      </Revele>
+
+      <Revele as="section" zone="fiches" className="section section-galerie-boxe">
+        <div className="conteneur">
+          <div className="entete-section entete-section--serre">
+            <h2>{t.aproposPage.boxeGalerieTitre}</h2>
+          </div>
+          <div className="galerie-boxe">
+            {[
+              ['boxe-activity.jpg', 'paysage'],
+              ['boxe-41.jpg', 'portrait'],
+              ['boxe-62.jpg', 'paysage'],
+              ['boxe-64.jpg', 'paysage'],
+              ['boxe-65.jpg', 'portrait'],
+              ['boxe-94.jpg', 'paysage'],
+          ].map(([image, format]) => (
+            <figure className={`galerie-boxe-image galerie-boxe-image--${format}`} key={image}>
+              <img
+                src={`/images/about/${image}`}
+                alt={t.aproposPage.boxeGalerieAlt}
+                loading="lazy"
+              />
+              </figure>
+            ))}
           </div>
         </div>
       </Revele>

@@ -22,7 +22,7 @@ function schemasPour(project) {
       url: `${SITE_URL}${path}`,
       image: project.image && !project.image.startsWith('data:')
         ? `${SITE_URL}${project.image}`
-        : `${SITE_URL}/images/huriel-headshot.jpg`,
+        : `${SITE_URL}/images/boxe-wide.jpg`,
       creator: {
         '@type': 'Person',
         name: 'Huriel Nguimbi Nguimbi',
@@ -76,7 +76,7 @@ export default function DetailProjet() {
         path={`/projets/${localise.slug}`}
         description={localise.headline || localise.preview}
         type="article"
-        image={localise.image || '/images/huriel-headshot.jpg'}
+        image={localise.image || '/images/boxe-wide.jpg'}
         schemas={schemasPour(localise)}
       />
 

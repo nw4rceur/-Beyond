@@ -2,13 +2,12 @@ import { useSyncExternalStore } from 'react';
 
 import apparenceParDefaut from './site-config.json';
 
-export const CLE_APPARENCE = 'beyond31.apparence.v1';
-export const CLE_THEME = 'beyond31.theme.v1';
+export const CLE_APPARENCE = 'beyond31.apparence.v2';
+export const CLE_THEME = 'beyond31.theme.v2';
 
 export const SECTIONS_ACCUEIL = [
   { id: 'hero', label: 'Ouverture' },
-  { id: 'projets', label: 'Projets personnels' },
-  { id: 'cours', label: 'Projets de cours' },
+  { id: 'projets', label: 'Projets universitaires en cours' },
   { id: 'competences', label: 'Compétences' },
   { id: 'parcours', label: 'Parcours' },
   { id: 'contact', label: 'Contact' },
@@ -20,11 +19,7 @@ export const THEMES = [
 ];
 
 export const ACCENTS = [
-  { valeur: 'jaune', label: 'Jaune signal' },
-  { valeur: 'azur', label: 'Azur' },
-  { valeur: 'corail', label: 'Corail' },
-  { valeur: 'sauge', label: 'Sauge' },
-  { valeur: 'lilas', label: 'Lilas' },
+  { valeur: 'bleu', label: 'Bleu doux' },
 ];
 
 export const LAYOUTS_ACCUEIL = [
@@ -94,8 +89,7 @@ export const INTENSITES_ANIMATION = [
 
 export const ZONES_ANIMATION = [
   { id: 'hero', label: 'Accueil — ouverture' },
-  { id: 'projets', label: 'Accueil — projets' },
-  { id: 'cours', label: 'Accueil — projets de cours' },
+  { id: 'projets', label: 'Accueil — projets universitaires' },
   { id: 'competences', label: 'Accueil — compétences' },
   { id: 'parcours', label: 'Accueil — parcours' },
   { id: 'contact', label: 'Accueil — contact' },
@@ -278,7 +272,7 @@ export function appliquerAttributs(apparence, theme) {
   html.style.colorScheme = mode;
 
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', mode === 'sombre' ? '#071226' : '#f1f4f9');
+  if (meta) meta.setAttribute('content', mode === 'sombre' ? '#202944' : '#f8f9fb');
 }
 
 export function themeInitial() {

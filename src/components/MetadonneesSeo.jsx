@@ -5,7 +5,7 @@ import { useLangue } from '../providers/LangueProvider';
 import { profile } from '../data/contenu-site';
 
 const SITE_URL = 'https://beyond31.online';
-const DEFAULT_IMAGE = '/images/huriel-headshot.jpg';
+const DEFAULT_IMAGE = '/images/boxe-wide.jpg';
 
 function adresseLangue(path, langue) {
   return `${SITE_URL}${path}${langue === 'fr' ? '' : `?lang=${langue}`}`;
