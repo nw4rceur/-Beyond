@@ -1137,6 +1137,7 @@ img {
   line-height: 1.5;
 }
 
+.projet-vedette-texte h2,
 .projet-vedette-texte h3 {
   margin: 0 0 14px;
   font-size: clamp(2rem, 3.7vw, 3.4rem);
@@ -2721,6 +2722,11 @@ h4 {
 
 .projet-vedette-texte .projet-meta {
   margin-bottom: 8px;
+}
+
+.projet-vedette-texte .projet-resume {
+  margin-top: 10px;
+  font-size: 0.9rem;
 }
 
 .projet-vedette-texte h3 {

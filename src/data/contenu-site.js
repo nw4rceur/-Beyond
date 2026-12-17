@@ -8,6 +8,7 @@ export const profile = {
 };
 
 export const navigation = [
+  { to: '/', id: 'accueil' },
   { to: '/projets', id: 'projets' },
   { to: '/expertise', id: 'competences' },
   { to: '/a-propos', id: 'apropos' },

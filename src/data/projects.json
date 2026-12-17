@@ -1,1 +1,181 @@
-[]
+[
+  {
+    "slug": "aracore",
+    "category": "personnel",
+    "name": "Aracore",
+    "year": "2026",
+    "status": "En développement",
+    "kind": "Application mobile",
+    "headline": "Savoir si une machine est libre avant de descendre à la laverie.",
+    "preview": "Une application pour les résidences étudiantes qui montre l’état des machines à laver et des sèche-linge, sans installer de matériel supplémentaire.",
+    "intro": "Aracore est né dans ma résidence étudiante. Je descendais à la laverie pour découvrir que toutes les machines étaient occupées. L’application permet de voir la disponibilité des machines avant de se déplacer, puis de signaler un cycle en cours ou terminé.",
+    "url": "https://aracore.fr",
+    "image": "/images/aracore-cover-navy.jpg",
+    "imageAlt": "Trois écrans de l’application Aracore",
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Supabase",
+      "PostgreSQL",
+      "Firebase"
+    ],
+    "roles": [
+      "Produit",
+      "UX / UI",
+      "Développement"
+    ],
+    "challenge": "Éviter les déplacements inutiles sans installer de capteurs dans les résidences.",
+    "brief": [
+      "Voir rapidement l’état des machines d’une résidence.",
+      "Signaler une machine libre, occupée ou hors service.",
+      "Limiter les réservations à une machine par personne.",
+      "Suivre la durée d’un cycle et prévenir avant la fin.",
+      "Garder l’application lisible sur mobile."
+    ],
+    "approach": "La première version repose sur les signalements des résidents. J’ai travaillé la clarté de l’état des machines et les règles qui évitent les réservations incohérentes.",
+    "build": "L’application est développée avec Flutter. Supabase et PostgreSQL stockent les données et les règles d’accès. Firebase sert aux notifications, et une version web permet de consulter les machines depuis un navigateur.",
+    "learnings": "Aracore m’a obligé à penser au-delà de l’écran : définir des règles, gérer des états qui changent et prévoir les erreurs avant qu’elles arrivent.",
+    "links": [
+      {
+        "label": "aracore.fr",
+        "href": "https://aracore.fr"
+      }
+    ],
+    "forme": "auto",
+    "cadrage": "auto",
+    "ajustement": "auto",
+    "teinte": "auto",
+    "traductions": {
+      "en": {
+        "name": "Aracore",
+        "status": "In development",
+        "kind": "Mobile app",
+        "headline": "Knowing whether a machine is free before going down to the laundry room.",
+        "preview": "An app for student residences that shows the state of washing machines and dryers without installing extra hardware.",
+        "intro": "Aracore started in my student residence. I kept going down to the laundry room only to find every machine busy. The app shows availability before you leave, then lets residents report a cycle in progress or finished.",
+        "imageAlt": "Three screens from the Aracore app",
+        "challenge": "Avoid unnecessary trips without installing sensors in the residences.",
+        "approach": "The first version relies on reports from residents. I worked on making machine status clear and on rules that prevent inconsistent bookings.",
+        "build": "The app is built with Flutter. Supabase and PostgreSQL store the data and access rules. Firebase handles notifications, and a web version lets people check machines from a browser.",
+        "learnings": "Aracore pushed me beyond the screen: defining rules, handling changing states and anticipating errors before they happen.",
+        "brief": [
+          "See the status of machines in a residence at a glance.",
+          "Report a machine as free, busy or out of service.",
+          "Limit bookings to one machine per person.",
+          "Track a cycle and warn before it ends.",
+          "Keep the app readable on a phone."
+        ]
+      },
+      "hi": {
+        "name": "Aracore",
+        "status": "विकास में",
+        "kind": "मोबाइल ऐप",
+        "headline": "लॉन्ड्री तक जाने से पहले यह जानना कि मशीन खाली है या नहीं।",
+        "preview": "छात्रावासों के लिए एक ऐप जो बिना कोई अतिरिक्त उपकरण लगाए वॉशिंग मशीन और ड्रायर की स्थिति दिखाता है।",
+        "intro": "Aracore मेरे छात्रावास में शुरू हुआ। मैं लॉन्ड्री तक जाता था और पाता था कि सारी मशीनें व्यस्त हैं। ऐप चलने से पहले मशीनों की उपलब्धता दिखाता है, फिर निवासी चल रहा या पूरा हुआ चक्र बता सकते हैं।",
+        "imageAlt": "Aracore ऐप की तीन स्क्रीन",
+        "challenge": "छात्रावासों में सेंसर लगाए बिना बेवजह आने-जाने से बचना।",
+        "approach": "पहला संस्करण निवासियों की जानकारी पर आधारित है। मैंने मशीन की स्थिति को साफ़ रखने और गलत बुकिंग रोकने वाले नियमों पर काम किया।",
+        "build": "ऐप Flutter में बना है। Supabase और PostgreSQL डेटा तथा एक्सेस नियम रखते हैं। Firebase सूचनाओं के लिए है और वेब संस्करण से ब्राउज़र में मशीनें देखी जा सकती हैं।",
+        "learnings": "Aracore ने मुझे स्क्रीन से आगे सोचना सिखाया: नियम तय करना, बदलती स्थितियाँ संभालना और गलतियों को पहले से देखना।",
+        "brief": [
+          "किसी छात्रावास की मशीनों की स्थिति जल्दी देखना।",
+          "मशीन खाली, व्यस्त या खराब बताना।",
+          "एक व्यक्ति के लिए एक ही मशीन की बुकिंग रखना।",
+          "चक्र की अवधि देखना और खत्म होने से पहले चेतावनी देना।",
+          "मोबाइल पर ऐप को पढ़ने में आसान रखना।"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "craph",
+    "category": "personnel",
+    "name": "CRAPH.fr",
+    "year": "2026",
+    "status": "En ligne",
+    "kind": "Site institutionnel",
+    "headline": "Rendre les services d’un centre de réadaptation plus faciles à trouver et à comprendre.",
+    "preview": "Refonte du site du Centre de réadaptation et d’appareillage prothétique et orthétique de Libreville, avec un travail sur les contenus, la navigation et le référencement.",
+    "intro": "Le CRAPH accompagne des personnes en situation de handicap à Libreville. Le site devait présenter ses services, ses équipes et les informations pratiques sans perdre les visiteurs dans un vocabulaire trop technique.",
+    "url": "https://craph.fr",
+    "image": "/images/craph-cover.jpg",
+    "imageAlt": "Aperçu mobile du site CRAPH",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SEO",
+      "Search Console"
+    ],
+    "roles": [
+      "Structure du site",
+      "Interface",
+      "Intégration",
+      "SEO"
+    ],
+    "challenge": "Présenter des activités médicales et techniques de façon claire pour des patients, des familles et des professionnels.",
+    "brief": [
+      "Présenter les services du centre sans jargon inutile.",
+      "Rendre les informations pratiques faciles à trouver.",
+      "Adapter la lecture au mobile.",
+      "Reprendre les textes et la structure des pages.",
+      "Poser des bases SEO propres dès la mise en ligne."
+    ],
+    "approach": "J’ai organisé les pages autour des services, du parcours patient et des moyens de contact. Le design reste sobre pour laisser la place aux informations et aux photos du centre.",
+    "build": "Le travail comprend la structure du site, l’intégration responsive, la reprise des contenus et la configuration des bases SEO. Search Console sert à suivre l’indexation après la mise en ligne.",
+    "learnings": "CRAPH.fr m’a appris à travailler avec une demande extérieure, à intégrer des retours concrets et à reprendre un site après sa publication.",
+    "links": [
+      {
+        "label": "craph.fr",
+        "href": "https://craph.fr"
+      }
+    ],
+    "forme": "auto",
+    "cadrage": "auto",
+    "ajustement": "auto",
+    "teinte": "auto",
+    "traductions": {
+      "en": {
+        "name": "CRAPH.fr",
+        "status": "Live",
+        "kind": "Institutional website",
+        "headline": "Making a rehabilitation centre’s services easier to find and understand.",
+        "preview": "Redesign of the website of the Centre for Rehabilitation and Prosthetic and Orthotic Fitting in Libreville, with work on content, navigation and search.",
+        "intro": "CRAPH supports people with disabilities in Libreville. The website needed to present its services, teams and practical information without losing visitors in overly technical language.",
+        "imageAlt": "Mobile preview of the CRAPH website",
+        "challenge": "Present medical and technical activities clearly for patients, families and professionals.",
+        "approach": "I organised the pages around services, the patient journey and ways to get in touch. The design stays quiet to leave room for the centre’s information and photographs.",
+        "build": "The work covered the site structure, responsive build, content editing and the SEO foundations. Search Console is used to follow indexing after launch.",
+        "learnings": "CRAPH.fr taught me to work with an external request, take in concrete feedback and return to a site after it goes live.",
+        "brief": [
+          "Present the centre’s services without unnecessary jargon.",
+          "Make practical information easy to find.",
+          "Adapt reading to mobile.",
+          "Rewrite the texts and page structure.",
+          "Lay clean SEO foundations from launch."
+        ]
+      },
+      "hi": {
+        "name": "CRAPH.fr",
+        "status": "ऑनलाइन",
+        "kind": "संस्थागत वेबसाइट",
+        "headline": "एक पुनर्वास केंद्र की सेवाओं को ढूँढना और समझना आसान बनाना।",
+        "preview": "लिब्रेविल के पुनर्वास तथा कृत्रिम अंग केंद्र की वेबसाइट को नया रूप देना, सामग्री, नेविगेशन और सर्च पर काम के साथ।",
+        "intro": "CRAPH लिब्रेविल में दिव्यांग लोगों के साथ काम करता है। वेबसाइट को अपनी सेवाएँ, टीमें और व्यावहारिक जानकारी इस तरह दिखानी थी कि लोग बहुत तकनीकी भाषा में न उलझें।",
+        "imageAlt": "CRAPH वेबसाइट का मोबाइल पूर्वावलोकन",
+        "challenge": "चिकित्सकीय और तकनीकी गतिविधियों को मरीज़ों, परिवारों और पेशेवरों के लिए साफ़ ढंग से पेश करना।",
+        "approach": "मैंने पेजों को सेवाओं, मरीज़ की यात्रा और संपर्क के तरीकों के आसपास व्यवस्थित किया। डिज़ाइन शांत रखा ताकि केंद्र की जानकारी और तस्वीरों को जगह मिले।",
+        "build": "काम में साइट की संरचना, रिस्पॉन्सिव बनावट, सामग्री संपादन और SEO की बुनियाद शामिल है। लॉन्च के बाद इंडेक्सिंग देखने के लिए Search Console इस्तेमाल होता है।",
+        "learnings": "CRAPH.fr ने मुझे बाहरी ज़रूरत के साथ काम करना, ठोस सुझावों को शामिल करना और साइट लाइव होने के बाद उसे सुधारना सिखाया।",
+        "brief": [
+          "केंद्र की सेवाएँ बिना अनावश्यक तकनीकी भाषा के बताना।",
+          "व्यावहारिक जानकारी आसानी से मिलने लायक बनाना।",
+          "मोबाइल पर पढ़ने के लिए ढालना।",
+          "पाठ और पेजों की संरचना फिर से लिखना।",
+          "लॉन्च से ही साफ़ SEO बुनियाद रखना।"
+        ]
+      }
+    }
+  }
+]

@@ -1,20 +1,41 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+import CarteProjet from '../components/CarteProjet';
 import ImageCadre from '../components/ImageCadre';
 import Seo from '../components/MetadonneesSeo';
 import Revele from '../components/Revele';
 import { profile, socialLinks } from '../data/contenu-site';
+import { localiserProjet, useProjects } from '../data/projectStore';
 import { useLangue } from '../providers/LangueProvider';
 import { useSite } from '../providers/SiteProvider';
 
-function SectionProjets({ t }) {
+function SectionProjets({ projects, t }) {
+  const vedettes = projects.filter((project) => project.category === 'personnel').slice(0, 2);
+
   return (
     <Revele as="section" zone="projets" className="section section-projets" id="projets">
       <div className="conteneur">
-        <div className="projects-in-progress">
-          <h2>{t.home.coursTitre}</h2>
+        <div className="entete-section">
+          <h2>{t.home.projetsTitre}</h2>
+          <p>{t.home.projetsIntro}</p>
         </div>
+
+        {vedettes.length > 0 ? (
+          <div className="projets-vedettes">
+            {vedettes.map((project, index) => (
+              <CarteProjet key={project.slug} project={project} t={t} priority={index === 0} />
+            ))}
+          </div>
+        ) : (
+          <div className="projects-in-progress">
+            <h2>{t.home.coursTitre}</h2>
+          </div>
+        )}
+
+        {vedettes.length > 0 && (
+          <Link className="lien-discret" to="/projets">{t.home.projetsLien}</Link>
+        )}
       </div>
     </Revele>
   );
@@ -129,8 +150,10 @@ const SECTIONS = {
 };
 
 export default function Accueil() {
-  const { t } = useLangue();
+  const projects = useProjects();
+  const { langue, t } = useLangue();
   const { apparence } = useSite();
+  const projectsLocalises = projects.map((project) => localiserProjet(project, langue));
   const sections = apparence.sectionsAccueil.filter((section) => section.visible);
 
   return (
@@ -156,6 +179,10 @@ export default function Accueil() {
 
         if (section.id === 'hero') {
           return <Composant key={section.id} t={t} layout={apparence.layout.accueil} />;
+        }
+
+        if (section.id === 'projets') {
+          return <Composant key={section.id} t={t} projects={projectsLocalises} />;
         }
 
         return <Composant key={section.id} t={t} />;

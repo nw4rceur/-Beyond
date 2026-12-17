@@ -14,6 +14,7 @@ function NavigationPrincipale() {
         <NavLink
           key={item.to}
           to={item.to}
+          end={item.to === '/'}
           className={({ isActive }) => (isActive ? 'navigation-lien navigation-lien--actif' : 'navigation-lien')}
         >
           {t.nav[item.id]}
